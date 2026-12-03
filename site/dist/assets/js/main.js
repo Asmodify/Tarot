@@ -185,7 +185,7 @@
 
   function cardEl(card, faceUp) {
     const el = document.createElement("div");
-    el.className = "card duo" + (faceUp ? " flipped" : "");
+    el.className = "card" + (faceUp ? " flipped" : "");
     el.innerHTML =
       '<div class="card-inner">' +
       '<div class="face back"><svg><use href="#card-back"/></svg></div>' +
@@ -371,7 +371,16 @@
     const btn = $("[data-flip]");
     const label = () => { btn.textContent = I18N[lang][fig.classList.contains("reversed") ? "show_up" : "show_rev"]; };
     btn.addEventListener("click", () => { fig.classList.toggle("reversed"); label(); });
-    document.addEventListener("langchange", label);
+    const artBtn = $("[data-art-toggle]");
+    const img = $("[data-art-img]");
+    let classic = false;
+    const artLabel = () => { if (artBtn) artBtn.textContent = I18N[lang][classic ? "art_cp" : "art_classic"]; };
+    if (artBtn) artBtn.addEventListener("click", () => {
+      classic = !classic;
+      img.src = classic ? img.dataset.classic : img.dataset.cp;
+      artLabel();
+    });
+    document.addEventListener("langchange", () => { label(); artLabel(); });
   }
 
   hero();

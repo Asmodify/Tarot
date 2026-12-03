@@ -474,6 +474,8 @@ button { font: inherit; color: inherit; }
 .card-figure img { border-radius: 12px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); transition: transform .8s cubic-bezier(.7, 0, .2, 1); }
 .card-figure.reversed img { transform: rotate(180deg); }
 .card-figure .btn { margin-top: 18px; width: 100%; justify-content: center; }
+.card-figure .btn.ghost { margin-top: 10px; border-color: rgba(239, 230, 210, .35); }
+.card-figure img { aspect-ratio: 360 / 624; object-fit: cover; width: 100%; }
 .card-body h1 { font-size: clamp(48px, 7vw, 96px); }
 .card-body .alt { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--muted); margin-top: 6px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
