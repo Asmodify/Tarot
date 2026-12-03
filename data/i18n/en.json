@@ -1,0 +1,14 @@
+{
+  "ui": {
+    "appName": "Tarot",
+    "today": "Today is",
+    "overview": "Overview",
+    "work": "Work",
+    "love": "Love",
+    "finance": "Finance",
+    "solveCards": "Read the cards",
+    "tapToDraw": "Tap a card to draw",
+    "newReading": "New reading",
+    "language": "Language"
+  }
+}

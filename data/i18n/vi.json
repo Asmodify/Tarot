@@ -1,0 +1,250 @@
+{
+  "ui": {
+    "appName": "Tarot",
+    "today": "Hôm nay là",
+    "overview": "Tổng quan",
+    "work": "Công việc",
+    "love": "Tình yêu",
+    "finance": "Tài chính",
+    "solveCards": "Giải bài",
+    "tapToDraw": "Chạm vào lá bài để rút",
+    "newReading": "Trải bài mới",
+    "language": "Ngôn ngữ"
+  },
+  "cards": {
+    "m00": {
+      "name": "Chàng Khờ"
+    },
+    "m01": {
+      "name": "Nhà Ảo Thuật"
+    },
+    "m02": {
+      "name": "Nữ Tư Tế"
+    },
+    "m03": {
+      "name": "Hoàng Hậu"
+    },
+    "m04": {
+      "name": "Hoàng Đế"
+    },
+    "m05": {
+      "name": "Giáo Hoàng"
+    },
+    "m06": {
+      "name": "Tình Nhân"
+    },
+    "m07": {
+      "name": "Cỗ Xe"
+    },
+    "m08": {
+      "name": "Sức Mạnh"
+    },
+    "m09": {
+      "name": "Ẩn Sĩ"
+    },
+    "m10": {
+      "name": "Vòng Quay May Mắn"
+    },
+    "m11": {
+      "name": "Công Lý"
+    },
+    "m12": {
+      "name": "Người Treo Ngược"
+    },
+    "m13": {
+      "name": "Cái Chết"
+    },
+    "m14": {
+      "name": "Tiết Chế"
+    },
+    "m15": {
+      "name": "Ác Quỷ"
+    },
+    "m16": {
+      "name": "Tòa Tháp"
+    },
+    "m17": {
+      "name": "Ngôi Sao"
+    },
+    "m18": {
+      "name": "Mặt Trăng"
+    },
+    "m19": {
+      "name": "Mặt Trời"
+    },
+    "m20": {
+      "name": "Phán Xét"
+    },
+    "m21": {
+      "name": "Thế Giới"
+    },
+    "c01": {
+      "name": "Át Cốc"
+    },
+    "c02": {
+      "name": "Hai Cốc"
+    },
+    "c03": {
+      "name": "Ba Cốc"
+    },
+    "c04": {
+      "name": "Bốn Cốc"
+    },
+    "c05": {
+      "name": "Năm Cốc"
+    },
+    "c06": {
+      "name": "Sáu Cốc"
+    },
+    "c07": {
+      "name": "Bảy Cốc"
+    },
+    "c08": {
+      "name": "Tám Cốc"
+    },
+    "c09": {
+      "name": "Chín Cốc"
+    },
+    "c10": {
+      "name": "Mười Cốc"
+    },
+    "c11": {
+      "name": "Tiểu Đồng Cốc"
+    },
+    "c12": {
+      "name": "Hiệp Sĩ Cốc"
+    },
+    "c13": {
+      "name": "Nữ Hoàng Cốc"
+    },
+    "c14": {
+      "name": "Vua Cốc"
+    },
+    "p01": {
+      "name": "Át Tiền"
+    },
+    "p02": {
+      "name": "Hai Tiền"
+    },
+    "p03": {
+      "name": "Ba Tiền"
+    },
+    "p04": {
+      "name": "Bốn Tiền"
+    },
+    "p05": {
+      "name": "Năm Tiền"
+    },
+    "p06": {
+      "name": "Sáu Tiền"
+    },
+    "p07": {
+      "name": "Bảy Tiền"
+    },
+    "p08": {
+      "name": "Tám Tiền"
+    },
+    "p09": {
+      "name": "Chín Tiền"
+    },
+    "p10": {
+      "name": "Mười Tiền"
+    },
+    "p11": {
+      "name": "Tiểu Đồng Tiền"
+    },
+    "p12": {
+      "name": "Hiệp Sĩ Tiền"
+    },
+    "p13": {
+      "name": "Nữ Hoàng Tiền"
+    },
+    "p14": {
+      "name": "Vua Tiền"
+    },
+    "s01": {
+      "name": "Át Kiếm"
+    },
+    "s02": {
+      "name": "Hai Kiếm"
+    },
+    "s03": {
+      "name": "Ba Kiếm"
+    },
+    "s04": {
+      "name": "Bốn Kiếm"
+    },
+    "s05": {
+      "name": "Năm Kiếm"
+    },
+    "s06": {
+      "name": "Sáu Kiếm"
+    },
+    "s07": {
+      "name": "Bảy Kiếm"
+    },
+    "s08": {
+      "name": "Tám Kiếm"
+    },
+    "s09": {
+      "name": "Chín Kiếm"
+    },
+    "s10": {
+      "name": "Mười Kiếm"
+    },
+    "s11": {
+      "name": "Tiểu Đồng Kiếm"
+    },
+    "s12": {
+      "name": "Hiệp Sĩ Kiếm"
+    },
+    "s13": {
+      "name": "Nữ Hoàng Kiếm"
+    },
+    "s14": {
+      "name": "Vua Kiếm"
+    },
+    "w01": {
+      "name": "Át Gậy"
+    },
+    "w02": {
+      "name": "Hai Gậy"
+    },
+    "w03": {
+      "name": "Ba Gậy"
+    },
+    "w04": {
+      "name": "Bốn Gậy"
+    },
+    "w05": {
+      "name": "Năm Gậy"
+    },
+    "w06": {
+      "name": "Sáu Gậy"
+    },
+    "w07": {
+      "name": "Bảy Gậy"
+    },
+    "w08": {
+      "name": "Tám Gậy"
+    },
+    "w09": {
+      "name": "Chín Gậy"
+    },
+    "w10": {
+      "name": "Mười Gậy"
+    },
+    "w11": {
+      "name": "Tiểu Đồng Gậy"
+    },
+    "w12": {
+      "name": "Hiệp Sĩ Gậy"
+    },
+    "w13": {
+      "name": "Nữ Hoàng Gậy"
+    },
+    "w14": {
+      "name": "Vua Gậy"
+    }
+  }
+}

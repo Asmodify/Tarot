@@ -1,21 +1,37 @@
-## Flutter Tarot Card
+# Tarot
 
-### Description:
-- This is mobile application fortune telling using Flutter for development.
+Tarot card readings in Flutter, for Android, iOS, web, Windows, Linux and macOS.
 
-### How I can run it?
-- :rocket: Clone this repository
-- :rocket: Run below code in terminal of project:
-```terminal
+Draw four cards (Overview, Work, Love, Finance), flip them, and read what they mean.
+Works fully offline. Languages: English, Монгол (Mongolian), Tiếng Việt.
+
+## Run it
+
+Needs **Flutter 3.47 or newer** (`flutter --version`).
+
+```bash
 flutter pub get
-flutter run
+flutter run              # pick a device, or:
+flutter run -d chrome    # web
+flutter run -d linux     # desktop (also windows / macos)
+flutter test
 ```
 
-### Screenshots
+## Project layout
 
-<p>
-<img src="https://github.com/hongvinhmobile/flutter_tarot_card/blob/master/screenshots/splash.png?raw=true" width=200/>
-<img src="https://github.com/hongvinhmobile/flutter_tarot_card/blob/master/screenshots/home.png?raw=true" width=200/>
-<img src="https://github.com/hongvinhmobile/flutter_tarot_card/blob/master/screenshots/home2.png?raw=true" width=200/>
-<img src="https://github.com/hongvinhmobile/flutter_tarot_card/blob/master/screenshots/solve.png?raw=true" width=200/>
-</p>
+```
+data/cards.json      all 78 cards: names, keywords, upright + reversed meanings, etc.
+data/i18n/*.json     UI strings and card names per language (English is the fallback)
+images/              card scans, named by card id (m00-m21, c/p/s/w01-14)
+lib/                 the Flutter app
+```
+
+`data/` is plain JSON on purpose, so the website and other apps can share the same deck.
+To add a language, copy `data/i18n/mn.json`, translate it, and add the code to
+`supportedLanguages` in `lib/data/repository.dart`.
+
+## Credits
+
+- Based on [flutter_tarot_card](https://github.com/hongvinhmobile/flutter_tarot_card)
+  by Dao Hong Vinh (lambiengcode), MIT License (see `LICENSE`).
+- Card images: Rider-Waite-Smith deck (1909), art by Pamela Colman Smith, public domain.
