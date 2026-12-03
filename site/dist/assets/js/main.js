@@ -115,9 +115,9 @@
   function reveals() {
     if (!hasGsap || reduced) return;
     $$(".reveal").forEach((el) => {
-      gsap.to(el, {
+      gsap.fromTo(el, { opacity: 0, y: 30 }, {
         opacity: 1, y: 0, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 88%" },
+        scrollTrigger: { trigger: el, start: "top 92%", once: true },
       });
     });
   }
@@ -185,7 +185,7 @@
 
   function cardEl(card, faceUp) {
     const el = document.createElement("div");
-    el.className = "card duo" + (faceUp ? " flipped" : "");
+    el.className = "card" + (faceUp ? " flipped" : "");
     el.innerHTML =
       '<div class="card-inner">' +
       '<div class="face back"><svg><use href="#card-back"/></svg></div>' +
@@ -206,11 +206,12 @@
     function layoutFan() {
       const cards = $$(".card", fanEl);
       const n = cards.length;
-      const spread = Math.min(70, 40 + window.innerWidth / 30);
+      const spread = Math.min(80, 44 + window.innerWidth / 28);
       cards.forEach((c, i) => {
         const angle = (i / (n - 1) - 0.5) * spread;
         c.dataset.angle = angle;
-        c.style.transform = `rotate(${angle}deg)`;
+        if (hasGsap) gsap.set(c, { rotation: angle, y: 0 });
+        else c.style.transform = `rotate(${angle}deg)`;
       });
     }
 
@@ -239,13 +240,15 @@
         el.setAttribute("aria-label", "Card " + (i + 1));
         el.addEventListener("click", () => pick(el));
         el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(el); } });
-        el.addEventListener("mouseenter", () => { if (!el.classList.contains("taken")) el.style.transform = `rotate(${el.dataset.angle}deg) translateY(-22px)`; });
-        el.addEventListener("mouseleave", () => { if (!el.classList.contains("taken")) el.style.transform = `rotate(${el.dataset.angle}deg)`; });
+        if (hasGsap) {
+          el.addEventListener("mouseenter", () => { if (!el.classList.contains("taken")) gsap.to(el, { y: -26, duration: 0.25, overwrite: "auto" }); });
+          el.addEventListener("mouseleave", () => { if (!el.classList.contains("taken")) gsap.to(el, { y: 0, duration: 0.25, overwrite: "auto" }); });
+        }
         fanEl.appendChild(el);
       }
       layoutFan();
       if (hasGsap && !reduced) {
-        gsap.from($$(".card", fanEl), { y: 160, opacity: 0, stagger: 0.03, duration: 0.7, ease: "power3.out" });
+        gsap.fromTo($$(".card", fanEl), { y: 160, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.03, duration: 0.7, ease: "power3.out" });
       }
     }
 
@@ -261,6 +264,7 @@
       const from = fanCard.getBoundingClientRect();
       const to = slot.getBoundingClientRect();
       fanCard.classList.add("taken");
+      if (hasGsap) gsap.to(fanCard, { opacity: 0, y: -40, duration: 0.3, overwrite: true });
       const done = () => {
         placed.classList.add("flipped");
         setTimeout(() => { textFor(i); $(`[data-text="${i}"]`).classList.add("on"); }, 500);
@@ -371,7 +375,16 @@
     const btn = $("[data-flip]");
     const label = () => { btn.textContent = I18N[lang][fig.classList.contains("reversed") ? "show_up" : "show_rev"]; };
     btn.addEventListener("click", () => { fig.classList.toggle("reversed"); label(); });
-    document.addEventListener("langchange", label);
+    const artBtn = $("[data-art-toggle]");
+    const img = $("[data-art-img]");
+    let classic = false;
+    const artLabel = () => { if (artBtn) artBtn.textContent = I18N[lang][classic ? "art_cp" : "art_classic"]; };
+    if (artBtn) artBtn.addEventListener("click", () => {
+      classic = !classic;
+      img.src = classic ? img.dataset.classic : img.dataset.cp;
+      artLabel();
+    });
+    document.addEventListener("langchange", () => { label(); artLabel(); });
   }
 
   hero();
@@ -383,6 +396,18 @@
   cardPage();
   reveals();
   if (lang === "mn") setLang("mn");
-  else $$("[data-card]").forEach((el) => { englishNames[el.dataset.card] = el.textContent; });
-  window.addEventListener("load", () => window.ScrollTrigger && ScrollTrigger.refresh());
+  else {
+    $$("[data-card]").forEach((el) => { englishNames[el.dataset.card] = el.textContent; });
+    const manifesto = $("[data-manifesto]");
+    if (manifesto) buildManifesto(manifesto);
+  }
+  const header = $(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  const refresh = () => window.ScrollTrigger && ScrollTrigger.refresh();
+  window.addEventListener("load", refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
 })();
