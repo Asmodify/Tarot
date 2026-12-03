@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Card texts from flutter_tarot_card (MIT, Dao Hong Vinh). Images: Rider-Waite-Smith art by Pamela Colman Smith (1909, public domain); current scans are the 1971 U.S. Games recolored edition, to be replaced with original 1909 scans before public release.",
+  "source": "Card texts from flutter_tarot_card (MIT, Dao Hong Vinh). Images: Rider-Waite-Smith art by Pamela Colman Smith, original 1909 printing (Wikimedia Commons), public domain.",
   "cards": [
     {
       "id": "m00",

@@ -34,7 +34,5 @@ To add a language, copy `data/i18n/mn.json`, translate it, and add the code to
 
 - Based on [flutter_tarot_card](https://github.com/hongvinhmobile/flutter_tarot_card)
   by Dao Hong Vinh (lambiengcode), MIT License (see `LICENSE`).
-- Card images: Rider-Waite-Smith deck, art by Pamela Colman Smith (1909). The scans in `images/`
-  are from the 1971 U.S. Games Systems recolored edition (they carry a "© 1971 U.S. Games" mark).
-  The 1909 drawings are public domain, but U.S. Games claims copyright on its recoloring, so these
-  scans should be swapped for scans of the original 1909 printing before a public release.
+- Card images: Rider-Waite-Smith deck, art by Pamela Colman Smith, scans of the original 1909
+  printing from Wikimedia Commons ("Roses & Lilies" edition), public domain.
