@@ -25,7 +25,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--red); color: var(--bone); }
@@ -59,8 +59,13 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 16px;
   padding: 14px var(--gutter);
-  mix-blend-mode: difference;
   color: var(--bone);
+  transition: background .3s, backdrop-filter .3s;
+}
+.site-header.scrolled {
+  background: rgba(20, 16, 16, .82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .logo {
   font-family: var(--serif);
@@ -260,7 +265,7 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(18, 14, 14, .35);
 }
-.face.back { background: var(--ink); }
+.face.back { background: var(--ink); outline: 1px solid rgba(239, 230, 210, .55); outline-offset: -1px; }
 .face.back svg { width: 100%; height: 100%; display: block; }
 .face.front { transform: rotateY(180deg); background: var(--bone); }
 .face.front img { width: 100%; height: 100%; object-fit: cover; }
@@ -270,15 +275,15 @@ button { font: inherit; color: inherit; }
 .draw {
   min-height: 100vh;
   padding: 120px var(--gutter) 80px;
-  background: var(--ink);
+  background: radial-gradient(ellipse at 50% 35%, #5a0a0e 0%, #2a0a0b 45%, var(--ink) 80%);
   text-align: center;
 }
 .draw h2 { font-size: clamp(44px, 8vw, 110px); }
 .draw .lede { max-width: 560px; margin: 16px auto 0; color: var(--muted); }
 .fan {
   position: relative;
-  height: clamp(220px, 34vw, 340px);
-  margin: 48px auto 24px;
+  height: clamp(300px, 36vw, 440px);
+  margin: 24px auto clamp(70px, 8vw, 120px);
   max-width: 1100px;
 }
 .fan .card {
@@ -287,12 +292,11 @@ button { font: inherit; color: inherit; }
   bottom: 0;
   width: clamp(70px, 9vw, 120px);
   margin-left: calc(clamp(70px, 9vw, 120px) / -2);
-  transform-origin: 50% 260%;
+  transform-origin: 50% 230%;
   cursor: pointer;
-  transition: transform .35s ease, opacity .3s;
 }
-.fan .card:hover { z-index: 50; }
-.fan .card.taken { opacity: 0; pointer-events: none; }
+.fan .card.taken { pointer-events: none; }
+.fan .card .face { box-shadow: -6px 10px 24px rgba(0, 0, 0, .55); }
 .spread {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -312,7 +316,7 @@ button { font: inherit; color: inherit; }
   width: 100%;
   max-width: 220px;
   aspect-ratio: var(--card-ratio);
-  border: 1px dashed rgba(239, 230, 210, .25);
+  border: 1px dashed rgba(239, 230, 210, .45);
   border-radius: 10px;
   position: relative;
 }
@@ -342,7 +346,7 @@ button { font: inherit; color: inherit; }
 }
 .daily-card { justify-self: center; width: min(78vw, 360px); perspective: 1200px; }
 .daily-card .tilt { transition: transform .2s ease-out; transform-style: preserve-3d; }
-.daily-card img { border-radius: 12px; box-shadow: 0 30px 60px rgba(18, 14, 14, .45); }
+.daily-card img { aspect-ratio: 360 / 624; object-fit: cover; width: 100%; border-radius: 12px; box-shadow: 0 30px 60px rgba(18, 14, 14, .45); }
 .daily h2 { font-size: clamp(48px, 8vw, 120px); }
 .daily .eyebrow { color: var(--ink); }
 .daily .fortune { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25; margin: 18px 0 26px; }
@@ -367,7 +371,7 @@ button { font: inherit; color: inherit; }
 }
 .strip .num { font-family: var(--serif); font-size: 28px; color: var(--red); }
 .strip .name { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
-.strip img { border-radius: 8px; transition: transform .4s; }
+.strip img { border-radius: 8px; transition: transform .4s; aspect-ratio: 360 / 624; object-fit: cover; width: 100%; }
 .strip a:hover img { transform: translateY(-10px) rotate(-1.5deg); }
 
 /* App section */
@@ -446,7 +450,7 @@ button { font: inherit; color: inherit; }
   color: var(--bone);
   padding: 8px 2px;
   font: inherit;
-  min-width: 200px;
+  min-width: 260px;
 }
 .filters input:focus { outline: none; border-color: var(--red); }
 @media (max-width: 640px) { .filters input { margin-left: 0; width: 100%; } }
@@ -457,7 +461,7 @@ button { font: inherit; color: inherit; }
   margin-top: 28px;
 }
 .grid a { text-decoration: none; }
-.grid img { border-radius: 8px; transition: transform .35s, box-shadow .35s; }
+.grid img { border-radius: 8px; transition: transform .35s, box-shadow .35s; aspect-ratio: 360 / 624; object-fit: cover; width: 100%; }
 .grid a:hover img { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(196, 22, 28, .35); }
 .grid .gname { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-top: 10px; line-height: 1.15; }
 .grid .gsub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
@@ -497,8 +501,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Reveal helper */
-.reveal { opacity: 0; transform: translateY(30px); }
-.no-js .reveal, .reduced .reveal { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }
   .card-inner, .fan .card { transition: none; }
