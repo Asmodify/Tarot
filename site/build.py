@@ -102,7 +102,7 @@ def load():
     return deck
 
 
-def page(title, body, rel, description, current=""):
+def page(title, body, rel, description, current="", css=(), js=()):
     """Wraps a page body. rel is the path prefix back to the site root ('' or '../')."""
     def nav(key, href, cls=""):
         cur = ' aria-current="page"' if key == current else ""
@@ -119,6 +119,7 @@ def page(title, body, rel, description, current=""):
 <link rel="stylesheet" href="{rel}assets/css/fonts.css">
 <link rel="stylesheet" href="{rel}assets/vendor/lenis.css">
 <link rel="stylesheet" href="{rel}assets/css/site.css">
+{"".join(f'<link rel="stylesheet" href="{rel}assets/css/{c}">' for c in css)}
 <script>document.documentElement.classList.replace("no-js","js");window.SITE_ROOT={json.dumps(rel)};</script>
 </head>
 <body>
@@ -147,6 +148,7 @@ def page(title, body, rel, description, current=""):
 <script src="{rel}assets/vendor/ScrollTrigger.min.js"></script>
 <script src="{rel}assets/vendor/lenis.min.js"></script>
 <script src="{rel}assets/js/main.js"></script>
+{"".join(f'<script src="{rel}assets/js/{j}"></script>' for j in js)}
 </body>
 </html>
 '''
