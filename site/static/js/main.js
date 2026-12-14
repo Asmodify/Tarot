@@ -342,58 +342,11 @@
     });
   }
 
-  /* ---------- Library ---------- */
-  function library() {
-    const grid = $("[data-grid]");
-    if (!grid) return;
-    let filter = "all";
-    const input = $("[data-search-input]");
-    const apply = () => {
-      const q = (input.value || "").trim().toLowerCase();
-      $$("a", grid).forEach((a) => {
-        const okF = filter === "all" || a.dataset.suit === filter;
-        const okQ = !q || a.dataset.search.includes(q) || a.textContent.toLowerCase().includes(q);
-        a.hidden = !(okF && okQ);
-      });
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    };
-    $$("[data-filter]").forEach((b) => b.addEventListener("click", () => {
-      filter = b.dataset.filter;
-      $$("[data-filter]").forEach((x) => x.classList.toggle("on", x === b));
-      apply();
-    }));
-    input.addEventListener("input", apply);
-    if (hasGsap && !reduced) {
-      gsap.from($$("a", grid).slice(0, 18), { y: 40, opacity: 0, stagger: 0.03, duration: 0.7, ease: "power3.out" });
-    }
-  }
-
-  /* ---------- Card page ---------- */
-  function cardPage() {
-    const fig = $("[data-figure]");
-    if (!fig) return;
-    const btn = $("[data-flip]");
-    const label = () => { btn.textContent = I18N[lang][fig.classList.contains("reversed") ? "show_up" : "show_rev"]; };
-    btn.addEventListener("click", () => { fig.classList.toggle("reversed"); label(); });
-    const artBtn = $("[data-art-toggle]");
-    const img = $("[data-art-img]");
-    let classic = false;
-    const artLabel = () => { if (artBtn) artBtn.textContent = I18N[lang][classic ? "art_cp" : "art_classic"]; };
-    if (artBtn) artBtn.addEventListener("click", () => {
-      classic = !classic;
-      img.src = classic ? img.dataset.classic : img.dataset.cp;
-      artLabel();
-    });
-    document.addEventListener("langchange", () => { label(); artLabel(); });
-  }
-
   hero();
   deckScene();
   reading();
   daily();
   strip();
-  library();
-  cardPage();
   reveals();
   if (lang === "mn") setLang("mn");
   else {

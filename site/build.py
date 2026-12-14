@@ -379,72 +379,279 @@ def home(deck):
                 css=["home.css"], js=["home.js"])
 
 
+# ---------- Card library + card pages (cards/index.html, cards/<slug>.html) ----------
+
+CARDS_UI = {
+    "en": {
+        "lib_eyebrow": "The deck", "lib_lede": "Seventy-eight cards. Thirty-eight lit in neon by Night City, the rest in Pamela Colman Smith's 1909 ink.",
+        "lib_cards": "cards", "lib_empty": "No card answers to that. Try another word.", "lib_clear": "Clear",
+        "lib_showing": "Showing", "lib_of": "of",
+        "cx_meaning": "Meaning", "cx_orient": "Orientation", "cx_art": "Art", "cx_art_cp": "Night City", "cx_art_classic": "1909",
+        "cx_fortune": "Fortune telling", "cx_questions": "Questions to ask yourself", "cx_facts": "Correspondences",
+        "cx_archetype": "Archetype", "cx_element": "Element", "cx_numerology": "Numerology", "cx_hebrew": "Hebrew letter",
+        "cx_astrology": "Astrology", "cx_myth": "Myth & spirit", "cx_affirmation": "Affirmation", "cx_arcana": "Arcana", "cx_suit": "Suit",
+        "cx_cta_eyebrow": "Your turn", "cx_cta_title": "Ask the cards", "cx_cta_text": "Hold a question in mind, shuffle, and draw a spread of your own.",
+        "cx_cta": "Draw a reading", "cx_tap_flip": "Tap the card to turn it",
+        "el_air": "Air", "el_water": "Water", "el_fire": "Fire", "el_earth": "Earth",
+    },
+    "mn": {
+        "lib_eyebrow": "Хөзрийн багц", "lib_lede": "Далан найман хөзөр. Гучин найм нь Night City-ийн неон гэрэлд, бусад нь Памела Колман Смитийн 1909 оны бэхэн зурагт.",
+        "lib_cards": "хөзөр", "lib_empty": "Тохирох хөзөр олдсонгүй. Өөр үгээр хайж үзээрэй.", "lib_clear": "Цэвэрлэх",
+        "lib_showing": "Харуулж буй", "lib_of": "/",
+        "cx_meaning": "Утга", "cx_orient": "Байрлал", "cx_art": "Зураг", "cx_art_cp": "Night City", "cx_art_classic": "1909",
+        "cx_fortune": "Мэргэ төлөг", "cx_questions": "Өөрөөсөө асуух асуултууд", "cx_facts": "Холбогдол",
+        "cx_archetype": "Архетип", "cx_element": "Махбод", "cx_numerology": "Нумерологи", "cx_hebrew": "Еврей үсэг",
+        "cx_astrology": "Зурхай", "cx_myth": "Домог ба сүнс", "cx_affirmation": "Батламж", "cx_arcana": "Аркан", "cx_suit": "Өнгө",
+        "cx_cta_eyebrow": "Таны ээлж", "cx_cta_title": "Хөзрөөс асуу", "cx_cta_text": "Асуултаа бодож, хөзрөө холиод өөрийн мэргэг татаарай.",
+        "cx_cta": "Мэргэ татах", "cx_tap_flip": "Эргүүлэхийн тулд хөзөр дээр дар",
+        "el_air": "Агаар", "el_water": "Ус", "el_fire": "Гал", "el_earth": "Шороо",
+    },
+}
+for _lang in UI:
+    UI[_lang].update(CARDS_UI[_lang])
+
+SUIT_ELEMENT = {"cups": "water", "pentacles": "earth", "swords": "air", "wands": "fire"}
+_MN_CARDS = None
+
+
+def mn_card(cid):
+    """Mongolian card text from data/i18n/mn.json (may be partial or empty)."""
+    global _MN_CARDS
+    if _MN_CARDS is None:
+        _MN_CARDS = json.loads((ROOT / "data/i18n/mn.json").read_text(encoding="utf-8")).get("cards", {})
+    return _MN_CARDS.get(cid, {}) or {}
+
+
+def jpeg_size(path):
+    """(width, height) of a JPEG without any image library."""
+    b = Path(path).read_bytes()
+    i = 2
+    while i < len(b) - 9:
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        marker = b[i + 1]
+        length = int.from_bytes(b[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + length
+    return 360, 626
+
+
+def img_size(rel):
+    p = SITE / "img" / rel if rel.startswith("cp/") else ROOT / "images" / rel
+    return jpeg_size(p)
+
+
+def bi(en, mn, render, tag="div", cls=""):
+    """English and (when present) Mongolian versions; CSS shows the one matching <html lang>."""
+    c = f" {cls}" if cls else ""
+    if mn:
+        return (f'<{tag} class="bi{c}" lang="en">{render(en)}</{tag}>'
+                f'<{tag} class="bi{c}" lang="mn">{render(mn)}</{tag}>')
+    return f'<{tag} class="{cls}" lang="en">{render(en)}</{tag}>' if cls else render(en)
+
+
+def num_label(c):
+    if c["arcana"] == "major":
+        return ROMAN[int(c["number"])]
+    n = int(c["number"])
+    return ["", "A", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "P", "Kn", "Q", "K"][n] if n < 15 else str(n)
+
+
+def arcana_label(c):
+    return t("major") if c["arcana"] == "major" else t("f_" + c["suit"])
+
+
 def library(deck):
-    items = "".join(
-        f'<a href="{c["slug"]}.html" data-suit="{c["suit"] if c["arcana"] == "minor" else "major"}" '
-        f'data-search="{esc((c["name"] + " " + c["name_mn"] + " " + " ".join(c["keywords"])).lower())}">'
-        f'<img src="img/{c["img"]}" alt="{esc(c["name"])}" loading="lazy" width="350" height="600">'
-        f'<div class="gname" data-card="{c["id"]}">{esc(c["name"])}</div>'
-        f'<div class="gsub">{esc(card_label(c))}</div></a>'
-        for c in deck)
+    counts = {"all": len(deck), "major": sum(c["arcana"] == "major" for c in deck),
+              "cp": sum(bool(c["has_cp"]) for c in deck)}
+    for s in SUIT_ELEMENT:
+        counts[s] = sum(c["arcana"] == "minor" and c["suit"] == s for c in deck)
+
+    tiles = []
+    for i, c in enumerate(deck):
+        m = mn_card(c["id"])
+        words = [c["name"], c["name_mn"], *c["keywords"], *(m.get("keywords") or [])]
+        group = "major" if c["arcana"] == "major" else c["suit"]
+        w, h = img_size(c["img"])
+        kw_en = " · ".join(c["keywords"][:3])
+        kw_mn = " · ".join((m.get("keywords") or [])[:3])
+        tiles.append(
+            f'<a class="lt" href="{c["slug"]}.html" data-group="{group}" data-cp="{1 if c["has_cp"] else 0}" '
+            f'data-search="{esc(" ".join(words).lower())}">'
+            f'<span class="lt-frame">'
+            f'<img src="img/{c["img"]}" alt="{esc(c["name"])}" width="{w}" height="{h}" '
+            f'loading="{"eager" if i < 8 else "lazy"}" decoding="async">'
+            f'<span class="lt-glare" aria-hidden="true"></span>'
+            f'{"<span class=lt-badge aria-hidden=true>NC</span>" if c["has_cp"] else ""}'
+            f'</span>'
+            f'<span class="lt-meta"><span class="lt-num">{num_label(c)}</span>'
+            f'<span class="lt-name" data-card="{c["id"]}">{esc(c["name"])}</span>'
+            f'<span class="lt-sub">{arcana_label(c)}</span>'
+            f'{bi(kw_en, kw_mn, esc, "span", "lt-kw")}</span>'
+            f'</a>')
+
     filters = "".join(
-        f'<button type="button" data-filter="{k}"{" class=\"on\"" if k == "all" else ""}>{t("f_" + k)}</button>'
-        for k in ["all", "major", "cups", "pentacles", "swords", "wands"])
+        f'<button type="button" class="lf" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
+        f'{t(label)}<span class="lf-n">{counts[k]}</span></button>'
+        for k, label in [("all", "f_all"), ("major", "f_major"), ("cups", "f_cups"), ("pentacles", "f_pentacles"),
+                         ("swords", "f_swords"), ("wands", "f_wands"), ("cp", "art_cp")])
+    hero_ids = ["m00", "m16", "m13", "m18", "m19"]
+    by_id = {c["id"]: c for c in deck}
+    hero_art = "".join(
+        f'<img src="img/{by_id[i]["img"]}" alt="" width="360" height="730" decoding="async">'
+        for i in hero_ids if i in by_id)
     body = f'''
-<div class="page">
-  <div class="page-head">
-    <p class="eyebrow">78</p>
-    <h1 class="display">{t("lib_title")}</h1>
-    <p>{t("lib_sub")}</p>
+<div class="lib">
+  <header class="lib-head">
+    <div class="lib-head-text">
+      <p class="eyebrow">{t("lib_eyebrow")} · 78</p>
+      <h1 class="display lib-title">{t("lib_title")}</h1>
+      <p class="lib-lede">{t("lib_lede")}</p>
+    </div>
+    <div class="lib-fan" aria-hidden="true">{hero_art}</div>
+  </header>
+  <div class="lib-bar" data-lib-bar>
+    <div class="lib-filters" role="group" aria-label="Filter">{filters}</div>
+    <div class="lib-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" data-lib-search placeholder="{esc(UI["en"]["search"])}" data-i18n-placeholder="search" aria-label="Search" autocomplete="off" spellcheck="false">
+      <button type="button" class="lib-clear" data-lib-clear hidden>{t("lib_clear")}</button>
+    </div>
+    <p class="lib-status" aria-live="polite">{t("lib_showing")} <b data-lib-count>{len(deck)}</b> {t("lib_of")} 78 {t("lib_cards")}</p>
   </div>
-  <div class="filters">{filters}<input type="search" data-search-input placeholder="{esc(UI["en"]["search"])}" data-i18n-placeholder="search" aria-label="Search"></div>
-  <div class="grid" data-grid>{items}</div>
+  <div class="lib-grid" data-lib-grid>{"".join(tiles)}</div>
+  <p class="lib-empty" data-lib-empty hidden>{t("lib_empty")}</p>
 </div>'''
     return page("All 78 tarot cards · Tarot", body, "../",
-                "All 78 tarot cards with upright and reversed meanings.", current="cards")
+                "All 78 tarot cards with upright and reversed meanings, in Night City and classic 1909 art.",
+                current="cards", css=["cards.css"], js=["cards.js"])
 
 
 def card_page(c, prev, nxt):
+    m = mn_card(c["id"])
+    mm = m.get("meanings") or {}
+
     def ul(items):
-        return "<ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
-    facts = [("Arcana", "Major" if c["arcana"] == "major" else "Minor"),
-             ("Suit", c["suit"].title() if c["arcana"] == "minor" else "Trump"),
-             ("Number", c["number"])]
-    for key, label in [("archetype", "Archetype"), ("elemental", "Element"), ("astrology", "Astrology"),
-                       ("numerology", "Numerology"), ("hebrew_alphabet", "Hebrew letter"),
-                       ("mythical_spiritual", "Myth"), ("affirmation", "Affirmation")]:
-        if c.get(key):
-            facts.append((label, c[key]))
-    facts_html = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in facts)
-    questions = f'<h2>{t("questions")}</h2>{ul(c["questions"])}' if c.get("questions") else ""
+        return "<ul class=\"cx-list\">" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
+
+    def chips(items):
+        return "".join(f'<li>{esc(k)}</li>' for k in items)
+
+    missing = not all([m.get("keywords"), m.get("fortune_telling"), mm.get("upright"), mm.get("reversed"), m.get("questions")])
+
+    # Facts
+    facts = []
+    if c.get("archetype"):
+        facts.append(("cx_archetype", c["archetype"], m.get("archetype")))
+    if c.get("elemental"):
+        el = c["elemental"].rstrip(".")
+        simple = "el_" + el.lower()
+        facts.append(("cx_element", el, m.get("elemental") or (UI["mn"][simple] if simple in UI["mn"] else None)))
+    elif c["arcana"] == "minor":
+        el = SUIT_ELEMENT[c["suit"]]
+        facts.append(("cx_element", UI["en"]["el_" + el], UI["mn"]["el_" + el]))
+    for key, field in [("cx_numerology", "numerology"), ("cx_hebrew", "hebrew_alphabet"), ("cx_astrology", "astrology")]:
+        if c.get(field):
+            facts.append((key, c[field], m.get(field)))
+    facts_html = "".join(
+        f'<div class="cx-fact"><dt>{t(k)}</dt><dd>{bi(v, vm, esc, "span")}</dd></div>' for k, v, vm in facts)
+    quotes = ""
+    if c.get("affirmation"):
+        quotes += (f'<figure class="cx-quote"><figcaption>{t("cx_affirmation")}</figcaption>'
+                   f'<blockquote>{bi(c["affirmation"].strip(chr(34)), (m.get("affirmation") or "").strip(chr(34)), esc, "p")}</blockquote></figure>')
+    if c.get("mythical_spiritual"):
+        quotes += (f'<figure class="cx-quote"><figcaption>{t("cx_myth")}</figcaption>'
+                   f'<blockquote>{bi(c["mythical_spiritual"], m.get("mythical_spiritual"), esc, "p")}</blockquote></figure>')
+
+    cw, ch = img_size(c["img"])
+    kw, kh = img_size(c["classic"])
+    art_switch = ""
+    if c["has_cp"]:
+        art_switch = (f'<div class="cx-seg cx-artseg" role="group" aria-label="{UI["en"]["cx_art"]}">'
+                      f'<span class="cx-seg-label">{t("cx_art")}</span>'
+                      f'<button type="button" data-art="cp" aria-pressed="true">{t("cx_art_cp")}</button>'
+                      f'<button type="button" data-art="classic" aria-pressed="false">{t("cx_art_classic")}</button></div>')
+
+    def neighbour(n, cls, key):
+        w, h = img_size(n["img"])
+        return (f'<a class="cx-nb {cls}" href="{n["slug"]}.html" rel="{"prev" if key == "prev" else "next"}">'
+                f'<img src="img/{n["img"]}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'<span class="cx-nb-text"><small>{t(key)}</small>'
+                f'<span class="cx-nb-num">{num_label(n)}</span>'
+                f'<span class="cx-nb-name" data-card="{n["id"]}">{esc(n["name"])}</span></span></a>')
+
+    # A short fortune line as the pull quote under the name; long ones stay in the body.
+    lead_en = c["fortune_telling"][0] if c["fortune_telling"] and len(c["fortune_telling"][0]) <= 90 else ""
+    lead_mn = (m.get("fortune_telling") or [""])[0]
+    eyebrow = (t("major") if c["arcana"] == "major"
+               else f'{t("minor")} · {t("f_" + c["suit"])}')
     body = f'''
-<div class="page">
-  <div class="card-page">
-    <div class="card-figure" data-figure>
-      <img src="img/{c["img"]}" alt="{esc(c["name"])}" width="350" height="600" data-art-img data-cp="img/{c["img"]}" data-classic="img/{c["classic"]}">
-      <button class="btn" type="button" data-flip>{t("show_rev")}</button>
-      {f'<button class="btn ghost" type="button" data-art-toggle>{t("art_classic")}</button>' if c["has_cp"] else ""}
+<div class="cx" data-cx data-orient="upright">
+  <div class="cx-bg" aria-hidden="true"><img src="img/{c["img"]}" alt="" width="{cw}" height="{ch}" data-cx-bg></div>
+  <section class="cx-hero">
+    <div class="cx-stage">
+      <div class="cx-tilt" data-cx-tilt style="--ar:{cw / ch:.4f}">
+        <button type="button" class="cx-card" data-cx-card aria-label="{esc(c["name"])}: {UI["en"]["upright"]} / {UI["en"]["reversed"]}">
+          <img src="img/{c["img"]}" alt="{esc(c["name"])}" width="{cw}" height="{ch}" data-cx-art
+               data-cp="img/{c["img"]}" data-cp-w="{cw}" data-cp-h="{ch}"
+               data-classic="img/{c["classic"]}" data-classic-w="{kw}" data-classic-h="{kh}" fetchpriority="high">
+          <span class="cx-glare" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="cx-hint">{t("cx_tap_flip")}</p>
     </div>
-    <div class="card-body">
-      <p class="eyebrow"><a href="index.html" style="text-decoration:none">{t("all_cards")}</a> · {esc(card_label(c))}</p>
-      <h1 class="display" data-card="{c["id"]}">{esc(c["name"])}</h1>
-      <div class="alt" data-card-alt="{c["id"]}">{esc(c["name_mn"])}</div>
-      <div class="chips">{"".join(f'<span class="chip">{esc(k)}</span>' for k in c["keywords"])}</div>
-      <p class="eyebrow" style="color:var(--muted)" data-i18n="en_note"></p>
-      <h2>{t("upright")} <small>↑</small></h2>{ul(c["meanings"]["upright"])}
-      <h2>{t("reversed")} <small>↓</small></h2>{ul(c["meanings"]["reversed"])}
-      <h2>{t("fortune")}</h2>{ul(c["fortune_telling"])}
-      {questions}
-      <h2>{t("details")}</h2><dl class="facts">{facts_html}</dl>
-      <nav class="pager">
-        <a href="{prev["slug"]}.html"><small>{t("prev")}</small><span data-card="{prev["id"]}">{esc(prev["name"])}</span></a>
-        <a href="{nxt["slug"]}.html" style="text-align:right"><small>{t("next")}</small><span data-card="{nxt["id"]}">{esc(nxt["name"])}</span></a>
-      </nav>
+    <div class="cx-intro">
+      <nav class="cx-crumb" aria-label="Breadcrumb"><a href="index.html">{t("all_cards")}</a><span aria-hidden="true">/</span>{eyebrow}</nav>
+      <p class="cx-numeral" aria-hidden="true">{num_label(c)}</p>
+      <h1 class="display cx-name" data-card="{c["id"]}">{esc(c["name"])}</h1>
+      <p class="cx-alt" data-card-alt="{c["id"]}">{esc(c["name_mn"])}</p>
+      {bi(c["keywords"], m.get("keywords"), chips, "ul", "cx-chips")}
+      {bi(lead_en, lead_mn, lambda s: f"“{esc(s)}”", "p", "cx-lead") if lead_en else ""}
+      <div class="cx-controls">
+        <div class="cx-seg" role="group" aria-label="{UI["en"]["cx_orient"]}">
+          <span class="cx-seg-label">{t("cx_orient")}</span>
+          <button type="button" data-orient="upright" aria-pressed="true">{t("upright")}</button>
+          <button type="button" data-orient="reversed" aria-pressed="false">{t("reversed")}</button>
+        </div>
+        {art_switch}
+      </div>
+      <a class="cx-btn" href="../reading.html"><span>{t("cx_cta")}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-  </div>
+  </section>
+
+  <section class="cx-body">
+    {'<p class="cx-note" data-i18n="en_note"></p>' if missing else ""}
+    <div class="cx-block cx-meaning">
+      <h2 class="cx-h"><span>{t("cx_meaning")}</span>
+        <em class="cx-m-tag cx-m-up">↑ {t("upright")}</em><em class="cx-m-tag cx-m-rev">↓ {t("reversed")}</em></h2>
+      <div class="cx-m cx-m-up" data-m="upright"><h3 class="cx-sub">↑ {t("upright")}</h3>{bi(c["meanings"]["upright"], mm.get("upright"), ul)}</div>
+      <div class="cx-m cx-m-rev" data-m="reversed"><h3 class="cx-sub">↓ {t("reversed")}</h3>{bi(c["meanings"]["reversed"], mm.get("reversed"), ul)}</div>
+    </div>
+    <div class="cx-grid2">
+      <div class="cx-block"><h2 class="cx-h"><span>{t("cx_fortune")}</span></h2>{bi(c["fortune_telling"], m.get("fortune_telling"), ul)}</div>
+      <div class="cx-block"><h2 class="cx-h"><span>{t("cx_questions")}</span></h2>{bi(c["questions"], m.get("questions"), lambda q: '<ol class="cx-q">' + "".join(f"<li>{esc(x)}</li>" for x in q) + "</ol>")}</div>
+    </div>
+    <div class="cx-block cx-factsblock">
+      <h2 class="cx-h"><span>{t("cx_facts")}</span></h2>
+      <dl class="cx-facts">{facts_html}</dl>
+      {quotes}
+    </div>
+  </section>
+
+  <nav class="cx-pager" aria-label="Cards">{neighbour(prev, "cx-prev", "prev")}{neighbour(nxt, "cx-next", "next")}</nav>
+
+  <section class="cx-cta">
+    <p class="eyebrow">{t("cx_cta_eyebrow")}</p>
+    <h2 class="display">{t("cx_cta_title")}</h2>
+    <p>{t("cx_cta_text")}</p>
+    <a class="cx-btn" href="../reading.html"><span>{t("cx_cta")}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </section>
 </div>'''
-    desc = f'{c["name"]} tarot card meaning: ' + ", ".join(c["keywords"]) + "."
-    return page(f'{c["name"]} · Tarot card meaning', body, "../", desc, current="cards")
+    desc = f'{c["name"]} tarot card meaning, upright and reversed: ' + ", ".join(c["keywords"]) + "."
+    return page(f'{c["name"]} · Tarot card meaning', body, "../", desc, current="cards",
+                css=["cards.css"], js=["cards.js"])
 
 
 def build():

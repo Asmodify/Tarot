@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eight of Pentacles · Tarot card meaning</title>
-<meta name="description" content="Eight of Pentacles tarot card meaning: effort, work diligence, skill.">
+<meta name="description" content="Eight of Pentacles tarot card meaning, upright and reversed: effort, work diligence, skill.">
 <meta name="theme-color" content="#120e0e">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/vendor/lenis.css">
 <link rel="stylesheet" href="../assets/css/site.css">
-
+<link rel="stylesheet" href="../assets/css/cards.css">
 <script>document.documentElement.classList.replace("no-js","js");window.SITE_ROOT="../";</script>
 </head>
 <body>
@@ -50,30 +50,66 @@
 </header>
 <main>
 
-<div class="page">
-  <div class="card-page">
-    <div class="card-figure" data-figure>
-      <img src="img/p08.jpg" alt="Eight of Pentacles" width="350" height="600" data-art-img data-cp="img/p08.jpg" data-classic="img/p08.jpg">
-      <button class="btn" type="button" data-flip><span data-i18n="show_rev">Show reversed</span></button>
-      
+<div class="cx" data-cx data-orient="upright">
+  <div class="cx-bg" aria-hidden="true"><img src="img/p08.jpg" alt="" width="360" height="622" data-cx-bg></div>
+  <section class="cx-hero">
+    <div class="cx-stage">
+      <div class="cx-tilt" data-cx-tilt style="--ar:0.5788">
+        <button type="button" class="cx-card" data-cx-card aria-label="Eight of Pentacles: Upright / Reversed">
+          <img src="img/p08.jpg" alt="Eight of Pentacles" width="360" height="622" data-cx-art
+               data-cp="img/p08.jpg" data-cp-w="360" data-cp-h="622"
+               data-classic="img/p08.jpg" data-classic-w="360" data-classic-h="622" fetchpriority="high">
+          <span class="cx-glare" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="cx-hint"><span data-i18n="cx_tap_flip">Tap the card to turn it</span></p>
     </div>
-    <div class="card-body">
-      <p class="eyebrow"><a href="index.html" style="text-decoration:none"><span data-i18n="all_cards">All cards</span></a> · Pentacles</p>
-      <h1 class="display" data-card="p08">Eight of Pentacles</h1>
-      <div class="alt" data-card-alt="p08">Зоосны найм</div>
-      <div class="chips"><span class="chip">effort</span><span class="chip">work diligence</span><span class="chip">skill</span></div>
-      <p class="eyebrow" style="color:var(--muted)" data-i18n="en_note"></p>
-      <h2><span data-i18n="upright">Upright</span> <small>↑</small></h2><ul><li>Doing your best</li><li>Bringing enthusiasm and zeal to your work</li><li>Making an effort to be the best you can be</li><li>Finding the work that is right for you</li><li>Taking care of the small details</li><li>Becoming a finely skilled craftsperson</li><li>Building something with your hands</li><li>Making a handmade gift</li></ul>
-      <h2><span data-i18n="reversed">Reversed</span> <small>↓</small></h2><ul><li>Working yourself to death</li><li>Doing a half-hearted or sloppy job</li><li>Continuing in a job you hate</li><li>Buying thoughtless gifts</li><li>Producing work with shoddy craftsmanship</li><li>Rushing through your work</li><li>Rejecting opportunities to learn more about your craft</li></ul>
-      <h2><span data-i18n="fortune">Fortune</span></h2><ul><li>Stop over-analyzing, researching, and outlining</li><li>Buckle down and get the work done</li></ul>
-      <h2><span data-i18n="questions">Questions to ask</span></h2><ul><li>How long has it been since you were &quot;lost in your work?&quot;</li><li>How can you improve your level of dedication and focus?</li><li>What work do you do best? What about that work appeals to you?</li></ul>
-      <h2><span data-i18n="details">Details</span></h2><dl class="facts"><dt>Arcana</dt><dd>Minor</dd><dt>Suit</dt><dd>Pentacles</dd><dt>Number</dt><dd>8</dd><dt>Astrology</dt><dd>Sun in Virgo</dd><dt>Numerology</dt><dd>8 (The Action: movement, outer work, swiftness)</dd><dt>Affirmation</dt><dd>&quot;I give myself wholeheartedly to the task of the moment.&quot;</dd></dl>
-      <nav class="pager">
-        <a href="seven-of-pentacles.html"><small><span data-i18n="prev">Previous</span></small><span data-card="p07">Seven of Pentacles</span></a>
-        <a href="nine-of-pentacles.html" style="text-align:right"><small><span data-i18n="next">Next</span></small><span data-card="p09">Nine of Pentacles</span></a>
-      </nav>
+    <div class="cx-intro">
+      <nav class="cx-crumb" aria-label="Breadcrumb"><a href="index.html"><span data-i18n="all_cards">All cards</span></a><span aria-hidden="true">/</span><span data-i18n="minor">Minor Arcana</span> · <span data-i18n="f_pentacles">Pentacles</span></nav>
+      <p class="cx-numeral" aria-hidden="true">VIII</p>
+      <h1 class="display cx-name" data-card="p08">Eight of Pentacles</h1>
+      <p class="cx-alt" data-card-alt="p08">Зоосны найм</p>
+      <ul class="cx-chips" lang="en"><li>effort</li><li>work diligence</li><li>skill</li></ul>
+      <p class="cx-lead" lang="en">“Stop over-analyzing, researching, and outlining”</p>
+      <div class="cx-controls">
+        <div class="cx-seg" role="group" aria-label="Orientation">
+          <span class="cx-seg-label"><span data-i18n="cx_orient">Orientation</span></span>
+          <button type="button" data-orient="upright" aria-pressed="true"><span data-i18n="upright">Upright</span></button>
+          <button type="button" data-orient="reversed" aria-pressed="false"><span data-i18n="reversed">Reversed</span></button>
+        </div>
+        
+      </div>
+      <a class="cx-btn" href="../reading.html"><span><span data-i18n="cx_cta">Draw a reading</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-  </div>
+  </section>
+
+  <section class="cx-body">
+    <p class="cx-note" data-i18n="en_note"></p>
+    <div class="cx-block cx-meaning">
+      <h2 class="cx-h"><span><span data-i18n="cx_meaning">Meaning</span></span>
+        <em class="cx-m-tag cx-m-up">↑ <span data-i18n="upright">Upright</span></em><em class="cx-m-tag cx-m-rev">↓ <span data-i18n="reversed">Reversed</span></em></h2>
+      <div class="cx-m cx-m-up" data-m="upright"><h3 class="cx-sub">↑ <span data-i18n="upright">Upright</span></h3><ul class="cx-list"><li>Doing your best</li><li>Bringing enthusiasm and zeal to your work</li><li>Making an effort to be the best you can be</li><li>Finding the work that is right for you</li><li>Taking care of the small details</li><li>Becoming a finely skilled craftsperson</li><li>Building something with your hands</li><li>Making a handmade gift</li></ul></div>
+      <div class="cx-m cx-m-rev" data-m="reversed"><h3 class="cx-sub">↓ <span data-i18n="reversed">Reversed</span></h3><ul class="cx-list"><li>Working yourself to death</li><li>Doing a half-hearted or sloppy job</li><li>Continuing in a job you hate</li><li>Buying thoughtless gifts</li><li>Producing work with shoddy craftsmanship</li><li>Rushing through your work</li><li>Rejecting opportunities to learn more about your craft</li></ul></div>
+    </div>
+    <div class="cx-grid2">
+      <div class="cx-block"><h2 class="cx-h"><span><span data-i18n="cx_fortune">Fortune telling</span></span></h2><ul class="cx-list"><li>Stop over-analyzing, researching, and outlining</li><li>Buckle down and get the work done</li></ul></div>
+      <div class="cx-block"><h2 class="cx-h"><span><span data-i18n="cx_questions">Questions to ask yourself</span></span></h2><ol class="cx-q"><li>How long has it been since you were &quot;lost in your work?&quot;</li><li>How can you improve your level of dedication and focus?</li><li>What work do you do best? What about that work appeals to you?</li></ol></div>
+    </div>
+    <div class="cx-block cx-factsblock">
+      <h2 class="cx-h"><span><span data-i18n="cx_facts">Correspondences</span></span></h2>
+      <dl class="cx-facts"><div class="cx-fact"><dt><span data-i18n="cx_element">Element</span></dt><dd><span class="bi" lang="en">Earth</span><span class="bi" lang="mn">Шороо</span></dd></div><div class="cx-fact"><dt><span data-i18n="cx_numerology">Numerology</span></dt><dd>8 (The Action: movement, outer work, swiftness)</dd></div><div class="cx-fact"><dt><span data-i18n="cx_astrology">Astrology</span></dt><dd>Sun in Virgo</dd></div></dl>
+      <figure class="cx-quote"><figcaption><span data-i18n="cx_affirmation">Affirmation</span></figcaption><blockquote>I give myself wholeheartedly to the task of the moment.</blockquote></figure>
+    </div>
+  </section>
+
+  <nav class="cx-pager" aria-label="Cards"><a class="cx-nb cx-prev" href="seven-of-pentacles.html" rel="prev"><img src="img/p07.jpg" alt="" width="360" height="636" loading="lazy" decoding="async"><span class="cx-nb-text"><small><span data-i18n="prev">Previous</span></small><span class="cx-nb-num">VII</span><span class="cx-nb-name" data-card="p07">Seven of Pentacles</span></span></a><a class="cx-nb cx-next" href="nine-of-pentacles.html" rel="next"><img src="img/p09.jpg" alt="" width="360" height="626" loading="lazy" decoding="async"><span class="cx-nb-text"><small><span data-i18n="next">Next</span></small><span class="cx-nb-num">IX</span><span class="cx-nb-name" data-card="p09">Nine of Pentacles</span></span></a></nav>
+
+  <section class="cx-cta">
+    <p class="eyebrow"><span data-i18n="cx_cta_eyebrow">Your turn</span></p>
+    <h2 class="display"><span data-i18n="cx_cta_title">Ask the cards</span></h2>
+    <p><span data-i18n="cx_cta_text">Hold a question in mind, shuffle, and draw a spread of your own.</span></p>
+    <a class="cx-btn" href="../reading.html"><span><span data-i18n="cx_cta">Draw a reading</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </section>
 </div>
 </main>
 <footer class="site-footer">
@@ -82,11 +118,11 @@
   <p><span data-i18n="cdpr">Night City card art from Cyberpunk 2077 © CD PROJEKT RED. This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p>
   <p><a href="https://github.com/Asmodify/Tarot">github.com/Asmodify/Tarot</a></p>
 </footer>
-<script type="application/json" id="i18n">{"en": {"nav_reading": "Reading", "nav_cards": "Cards", "nav_app": "App", "hero_sub": "Seventy-eight doors. Choose three.", "scroll": "Scroll", "manifesto": "Every card is a *mirror.* It does not tell you what will happen. It shows you what you *already know.*", "deck_title": "The Deck", "deck_text": "22 Major Arcana, 56 Minor. Drawn by Pamela Colman Smith in 1909, still the most read deck in the world.", "draw_eyebrow": "Your reading", "draw_title": "Draw three", "draw_lede": "Breathe. Hold your question in mind. Then pick three cards from the fan.", "past": "Past", "present": "Present", "future": "Future", "shuffle": "Shuffle again", "open": "Full meaning", "picked": "chosen", "daily_eyebrow": "Card of the day", "daily_cta": "Read this card", "strip_eyebrow": "The journey", "strip_title": "Major Arcana", "app_eyebrow": "Take it with you", "app_title": "The app", "app_text": "Free, offline, no account. A daily reading in your pocket, in English, Mongolian and Vietnamese.", "app_source": "Source on GitHub", "soon": "soon", "lib_title": "The Cards", "lib_sub": "All seventy-eight, with their upright and reversed meanings.", "f_all": "All", "f_major": "Major Arcana", "f_cups": "Cups", "f_pentacles": "Pentacles", "f_swords": "Swords", "f_wands": "Wands", "search": "Search a card or keyword", "upright": "Upright", "reversed": "Reversed", "fortune": "Fortune", "questions": "Questions to ask", "details": "Details", "show_rev": "Show reversed", "show_up": "Show upright", "prev": "Previous", "next": "Next", "all_cards": "All cards", "major": "Major Arcana", "minor": "Minor Arcana", "en_note": "", "credits": "Classic card art by Pamela Colman Smith (1909), public domain. Card texts from flutter_tarot_card, MIT License. For reflection and entertainment.", "cdpr": "Night City card art from Cyberpunk 2077 © CD PROJEKT RED. This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.", "art_classic": "Classic 1909 art", "art_cp": "Night City art"}, "mn": {"nav_reading": "Мэргэ", "nav_cards": "Хөзрүүд", "nav_app": "Апп", "hero_sub": "Далан найман хаалга. Гурвыг нь сонго.", "scroll": "Гүйлгэ", "manifesto": "Хөзөр бүр *толь.* Юу болохыг хэлдэггүй. Чиний *аль хэдийн мэддэг* зүйлийг харуулдаг.", "deck_title": "Хөзрийн багц", "deck_text": "Их арканы 22, бага арканы 56 хөзөр. 1909 онд Памела Колман Смит зурсан, өнөөг хүртэл дэлхийд хамгийн их уншигддаг багц.", "draw_eyebrow": "Таны мэргэ", "draw_title": "Гурвыг сонго", "draw_lede": "Амьсгаагаа ав. Асуултаа бод. Тэгээд дэлгэсэн хөзрөөс гурвыг сонго.", "past": "Өнгөрсөн", "present": "Одоо", "future": "Ирээдүй", "shuffle": "Дахин холих", "open": "Бүрэн утга", "picked": "сонгосон", "daily_eyebrow": "Өдрийн хөзөр", "daily_cta": "Энэ хөзрийг унших", "strip_eyebrow": "Аялал", "strip_title": "Их аркан", "app_eyebrow": "Үргэлж хамт", "app_title": "Апп", "app_text": "Үнэгүй, интернэтгүй ажиллана, бүртгэл шаардахгүй. Англи, монгол, вьетнам хэлээр.", "app_source": "GitHub дээрх код", "soon": "удахгүй", "lib_title": "Хөзрүүд", "lib_sub": "Бүх 78 хөзөр, шулуун ба урвуу утгатай нь.", "f_all": "Бүгд", "f_major": "Их аркан", "f_cups": "Цом", "f_pentacles": "Зоос", "f_swords": "Илд", "f_wands": "Таяг", "search": "Хөзөр эсвэл түлхүүр үг хайх", "upright": "Шулуун", "reversed": "Урвуу", "fortune": "Мэргэ", "questions": "Өөрөөсөө асуух", "details": "Дэлгэрэнгүй", "show_rev": "Урвуугаар харах", "show_up": "Шулуунаар харах", "prev": "Өмнөх", "next": "Дараах", "all_cards": "Бүх хөзөр", "major": "Их аркан", "minor": "Бага аркан", "en_note": "Утгууд одоохондоо англиар байна.", "credits": "Сонгодог зургийг Памела Колман Смит (1909) зурсан, нийтийн өмч. Тайлбарууд flutter_tarot_card (MIT). Тусгал, зугаа цэнгэлд зориулав.", "cdpr": "Night City хөзрийн зураг Cyberpunk 2077-оос © CD PROJEKT RED. Энэ бол албан бус фэн бүтээл бөгөөд CD PROJEKT RED баталгаажуулаагүй.", "art_classic": "Сонгодог 1909 зураг", "art_cp": "Night City зураг"}}</script>
+<script type="application/json" id="i18n">{"en": {"nav_reading": "Reading", "nav_cards": "Cards", "nav_app": "App", "hero_sub": "Seventy-eight doors. Choose three.", "scroll": "Scroll", "manifesto": "Every card is a *mirror.* It does not tell you what will happen. It shows you what you *already know.*", "deck_title": "The Deck", "deck_text": "22 Major Arcana, 56 Minor. Drawn by Pamela Colman Smith in 1909, still the most read deck in the world.", "draw_eyebrow": "Your reading", "draw_title": "Draw three", "draw_lede": "Breathe. Hold your question in mind. Then pick three cards from the fan.", "past": "Past", "present": "Present", "future": "Future", "shuffle": "Shuffle again", "open": "Full meaning", "picked": "chosen", "daily_eyebrow": "Card of the day", "daily_cta": "Read this card", "strip_eyebrow": "The journey", "strip_title": "Major Arcana", "app_eyebrow": "Take it with you", "app_title": "The app", "app_text": "Free, offline, no account. A daily reading in your pocket, in English, Mongolian and Vietnamese.", "app_source": "Source on GitHub", "soon": "soon", "lib_title": "The Cards", "lib_sub": "All seventy-eight, with their upright and reversed meanings.", "f_all": "All", "f_major": "Major Arcana", "f_cups": "Cups", "f_pentacles": "Pentacles", "f_swords": "Swords", "f_wands": "Wands", "search": "Search a card or keyword", "upright": "Upright", "reversed": "Reversed", "fortune": "Fortune", "questions": "Questions to ask", "details": "Details", "show_rev": "Show reversed", "show_up": "Show upright", "prev": "Previous", "next": "Next", "all_cards": "All cards", "major": "Major Arcana", "minor": "Minor Arcana", "en_note": "", "credits": "Classic card art by Pamela Colman Smith (1909), public domain. Card texts from flutter_tarot_card, MIT License. For reflection and entertainment.", "cdpr": "Night City card art from Cyberpunk 2077 © CD PROJEKT RED. This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.", "art_classic": "Classic 1909 art", "art_cp": "Night City art", "lib_eyebrow": "The deck", "lib_lede": "Seventy-eight cards. Thirty-eight lit in neon by Night City, the rest in Pamela Colman Smith's 1909 ink.", "lib_cards": "cards", "lib_empty": "No card answers to that. Try another word.", "lib_clear": "Clear", "lib_showing": "Showing", "lib_of": "of", "cx_meaning": "Meaning", "cx_orient": "Orientation", "cx_art": "Art", "cx_art_cp": "Night City", "cx_art_classic": "1909", "cx_fortune": "Fortune telling", "cx_questions": "Questions to ask yourself", "cx_facts": "Correspondences", "cx_archetype": "Archetype", "cx_element": "Element", "cx_numerology": "Numerology", "cx_hebrew": "Hebrew letter", "cx_astrology": "Astrology", "cx_myth": "Myth & spirit", "cx_affirmation": "Affirmation", "cx_arcana": "Arcana", "cx_suit": "Suit", "cx_cta_eyebrow": "Your turn", "cx_cta_title": "Ask the cards", "cx_cta_text": "Hold a question in mind, shuffle, and draw a spread of your own.", "cx_cta": "Draw a reading", "cx_tap_flip": "Tap the card to turn it", "el_air": "Air", "el_water": "Water", "el_fire": "Fire", "el_earth": "Earth"}, "mn": {"nav_reading": "Мэргэ", "nav_cards": "Хөзрүүд", "nav_app": "Апп", "hero_sub": "Далан найман хаалга. Гурвыг нь сонго.", "scroll": "Гүйлгэ", "manifesto": "Хөзөр бүр *толь.* Юу болохыг хэлдэггүй. Чиний *аль хэдийн мэддэг* зүйлийг харуулдаг.", "deck_title": "Хөзрийн багц", "deck_text": "Их арканы 22, бага арканы 56 хөзөр. 1909 онд Памела Колман Смит зурсан, өнөөг хүртэл дэлхийд хамгийн их уншигддаг багц.", "draw_eyebrow": "Таны мэргэ", "draw_title": "Гурвыг сонго", "draw_lede": "Амьсгаагаа ав. Асуултаа бод. Тэгээд дэлгэсэн хөзрөөс гурвыг сонго.", "past": "Өнгөрсөн", "present": "Одоо", "future": "Ирээдүй", "shuffle": "Дахин холих", "open": "Бүрэн утга", "picked": "сонгосон", "daily_eyebrow": "Өдрийн хөзөр", "daily_cta": "Энэ хөзрийг унших", "strip_eyebrow": "Аялал", "strip_title": "Их аркан", "app_eyebrow": "Үргэлж хамт", "app_title": "Апп", "app_text": "Үнэгүй, интернэтгүй ажиллана, бүртгэл шаардахгүй. Англи, монгол, вьетнам хэлээр.", "app_source": "GitHub дээрх код", "soon": "удахгүй", "lib_title": "Хөзрүүд", "lib_sub": "Бүх 78 хөзөр, шулуун ба урвуу утгатай нь.", "f_all": "Бүгд", "f_major": "Их аркан", "f_cups": "Цом", "f_pentacles": "Зоос", "f_swords": "Илд", "f_wands": "Таяг", "search": "Хөзөр эсвэл түлхүүр үг хайх", "upright": "Шулуун", "reversed": "Урвуу", "fortune": "Мэргэ", "questions": "Өөрөөсөө асуух", "details": "Дэлгэрэнгүй", "show_rev": "Урвуугаар харах", "show_up": "Шулуунаар харах", "prev": "Өмнөх", "next": "Дараах", "all_cards": "Бүх хөзөр", "major": "Их аркан", "minor": "Бага аркан", "en_note": "Утгууд одоохондоо англиар байна.", "credits": "Сонгодог зургийг Памела Колман Смит (1909) зурсан, нийтийн өмч. Тайлбарууд flutter_tarot_card (MIT). Тусгал, зугаа цэнгэлд зориулав.", "cdpr": "Night City хөзрийн зураг Cyberpunk 2077-оос © CD PROJEKT RED. Энэ бол албан бус фэн бүтээл бөгөөд CD PROJEKT RED баталгаажуулаагүй.", "art_classic": "Сонгодог 1909 зураг", "art_cp": "Night City зураг", "lib_eyebrow": "Хөзрийн багц", "lib_lede": "Далан найман хөзөр. Гучин найм нь Night City-ийн неон гэрэлд, бусад нь Памела Колман Смитийн 1909 оны бэхэн зурагт.", "lib_cards": "хөзөр", "lib_empty": "Тохирох хөзөр олдсонгүй. Өөр үгээр хайж үзээрэй.", "lib_clear": "Цэвэрлэх", "lib_showing": "Харуулж буй", "lib_of": "/", "cx_meaning": "Утга", "cx_orient": "Байрлал", "cx_art": "Зураг", "cx_art_cp": "Night City", "cx_art_classic": "1909", "cx_fortune": "Мэргэ төлөг", "cx_questions": "Өөрөөсөө асуух асуултууд", "cx_facts": "Холбогдол", "cx_archetype": "Архетип", "cx_element": "Махбод", "cx_numerology": "Нумерологи", "cx_hebrew": "Еврей үсэг", "cx_astrology": "Зурхай", "cx_myth": "Домог ба сүнс", "cx_affirmation": "Батламж", "cx_arcana": "Аркан", "cx_suit": "Өнгө", "cx_cta_eyebrow": "Таны ээлж", "cx_cta_title": "Хөзрөөс асуу", "cx_cta_text": "Асуултаа бодож, хөзрөө холиод өөрийн мэргэг татаарай.", "cx_cta": "Мэргэ татах", "cx_tap_flip": "Эргүүлэхийн тулд хөзөр дээр дар", "el_air": "Агаар", "el_water": "Ус", "el_fire": "Гал", "el_earth": "Шороо"}}</script>
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="../assets/js/main.js"></script>
-
+<script src="../assets/js/cards.js"></script>
 </body>
 </html>
