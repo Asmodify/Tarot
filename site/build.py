@@ -218,7 +218,7 @@ def page(title, body, rel, description, current="", css=(), js=()):
 <header class="site-header">
   <a class="logo" href="{rel}index.html">TAROT</a>
   <nav class="nav">
-    {nav("reading", "index.html#draw", "hide-sm")}
+    {nav("reading", "reading.html", "hide-sm")}
     {nav("cards", "cards/index.html")}
     {nav("app", "index.html#app", "hide-sm")}
     <button class="lang" type="button" data-lang-toggle aria-label="Language">MN</button>
