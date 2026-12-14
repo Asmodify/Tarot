@@ -72,6 +72,96 @@ UI = {
     },
 }
 
+# Text for the reading page (reading.html). reading_page() merges it into UI while it builds,
+# so data-i18n and main.js see it there and the other pages stay as they were.
+READING_UI = {
+    "en": {
+        "rd_eyebrow": "The reading", "rd_title": "Ask the cards",
+        "rd_lede": "Choose a spread, hold a question in mind, and draw. The cards do not predict. They reflect.",
+        "rd_spread": "Choose a spread", "rd_q_label": "Your question (optional)",
+        "rd_q_ph": "What do I need to know about…", "rd_begin": "Shuffle & draw",
+        "rd_last": "Your last reading", "rd_view_last": "Open it",
+        "rd_shuffling": "Shuffling the deck…", "rd_pick_1": "Choose one card", "rd_pick_n": "Choose {n} cards",
+        "rd_pick_hint": "Click or tap a card. Arrow keys and Enter work too.",
+        "rd_revealing": "The cards are turning…",
+        "rd_reading": "Your reading", "rd_asked": "You asked", "rd_new": "New reading",
+        "rd_copy": "Copy as text", "rd_copied": "Copied to clipboard", "rd_copy_fail": "Copy failed. Select the text instead.",
+        "rd_saved": "Saved on this device", "rd_change": "Change spread", "rd_card": "Card",
+        "rd_en_note": "", "rd_cards_word": "cards", "rd_card_word": "card", "rd_read": "Read your cards",
+        "sp_one": "One card", "sp_one_d": "A single clear message.",
+        "sp_ppf": "Past · Present · Future", "sp_ppf_d": "How you got here, and where it leads.",
+        "sp_sop": "Situation · Obstacle · Advice", "sp_sop_d": "What is, what blocks, what helps.",
+        "sp_cross": "The Cross", "sp_cross_d": "Five cards around the heart of the matter.",
+        "pos_card": "The message", "pos_card_d": "What you need to hear now",
+        "pos_past": "Past", "pos_present": "Present", "pos_future": "Future",
+        "pos_past_d": "What brought you here", "pos_present_d": "Where you stand",
+        "pos_future_d": "Where this is heading",
+        "pos_situation": "Situation", "pos_situation_d": "What is really going on",
+        "pos_obstacle": "Obstacle", "pos_obstacle_d": "What stands in the way",
+        "pos_advice": "Advice", "pos_advice_d": "What will help",
+        "pos_heart": "The heart", "pos_heart_d": "The core of the matter",
+        "pos_root": "Foundation", "pos_root_d": "What lies underneath",
+        "pos_crown": "Potential", "pos_crown_d": "The best that can come of it",
+        "sum_one": "{a}: a message of {k1} and {k2}.",
+        "sum_ppf": "From {a} in the past, through {b} now, toward {c}.",
+        "sum_sop": "Facing {a}, held back by {b}, guided toward {c}.",
+        "sum_cross": "At the heart lies {a}. Rooted in {d}, leaving {b} behind and moving toward {c}, with {e} as your potential.",
+        "sum_major_1": "A Major Arcana card: this is one of the big themes of your life right now.",
+        "sum_major_n": "{n} Major Arcana cards: larger forces are at work here.",
+        "sum_rev_1": "One card is reversed: look at what is blocked or turned inward.",
+        "sum_rev_n": "{n} cards are reversed: look at what is blocked or turned inward.",
+        "sum_cups": "Cups lead: feelings and relationships.", "sum_wands": "Wands lead: drive, passion and action.",
+        "sum_swords": "Swords lead: thoughts, words and decisions.", "sum_pentacles": "Pentacles lead: work, money and the body.",
+    },
+    "mn": {
+        "rd_eyebrow": "Мэргэ", "rd_title": "Хөзрөөс асуу",
+        "rd_lede": "Дэлгэлтээ сонго, асуултаа бодож, хөзрөө тат. Хөзөр ирээдүйг зөгнөдөггүй. Тусгаж харуулдаг.",
+        "rd_spread": "Дэлгэлт сонгох", "rd_q_label": "Таны асуулт (заавал биш)",
+        "rd_q_ph": "Би юуг мэдэх хэрэгтэй вэ…", "rd_begin": "Холиод тат",
+        "rd_last": "Таны сүүлийн мэргэ", "rd_view_last": "Нээх",
+        "rd_shuffling": "Хөзрийг хольж байна…", "rd_pick_1": "Нэг хөзөр сонго", "rd_pick_n": "{n} хөзөр сонго",
+        "rd_pick_hint": "Хөзөр дээр дар. Сум товч, Enter ч ажиллана.",
+        "rd_revealing": "Хөзрүүд эргэж байна…",
+        "rd_reading": "Таны мэргэ", "rd_asked": "Таны асуулт", "rd_new": "Шинэ мэргэ",
+        "rd_copy": "Текстээр хуулах", "rd_copied": "Хуулагдлаа", "rd_copy_fail": "Хуулж чадсангүй. Текстийг сонгоно уу.",
+        "rd_saved": "Энэ төхөөрөмжид хадгалагдсан", "rd_change": "Дэлгэлт солих", "rd_card": "Хөзөр",
+        "rd_en_note": "Энэ хөзрийн утга одоохондоо англиар байна.", "rd_cards_word": "хөзөр", "rd_card_word": "хөзөр", "rd_read": "Тайлалыг унших",
+        "sp_one": "Нэг хөзөр", "sp_one_d": "Ганц тодорхой захиас.",
+        "sp_ppf": "Өнгөрсөн · Одоо · Ирээдүй", "sp_ppf_d": "Энд хэрхэн ирсэн, цаашид хаашаа.",
+        "sp_sop": "Байдал · Саад · Зөвлөгөө", "sp_sop_d": "Юу байна, юу саадлана, юу тусална.",
+        "sp_cross": "Загалмай", "sp_cross_d": "Асуудлын гол цөмийг тойрсон таван хөзөр.",
+        "pos_card": "Захиас", "pos_card_d": "Яг одоо сонсох ёстой зүйл",
+        "pos_past": "Өнгөрсөн", "pos_present": "Одоо", "pos_future": "Ирээдүй",
+        "pos_past_d": "Таныг энд авчирсан зүйл", "pos_present_d": "Та одоо хаана байна",
+        "pos_future_d": "Энэ хаашаа чиглэж байна",
+        "pos_situation": "Нөхцөл байдал", "pos_situation_d": "Үнэндээ юу болж байна",
+        "pos_obstacle": "Саад", "pos_obstacle_d": "Юу замд саад болж байна",
+        "pos_advice": "Зөвлөгөө", "pos_advice_d": "Юу тусална",
+        "pos_heart": "Гол цөм", "pos_heart_d": "Асуудлын гол",
+        "pos_root": "Үндэс", "pos_root_d": "Доор нь юу байна",
+        "pos_crown": "Боломж", "pos_crown_d": "Үүнээс гарах хамгийн сайн үр дүн",
+        "sum_one": "{a}: {k1}, {k2} гэсэн захиас.",
+        "sum_ppf": "Өнгөрсөнд — {a}, одоо — {b}, цаашид — {c}.",
+        "sum_sop": "Нөхцөл байдал — {a}, саад — {b}, зөвлөгөө — {c}.",
+        "sum_cross": "Гол цөм — {a}. Үндэс — {d}, ард үлдэж буй — {b}, урагшлах зүг — {c}, боломж — {e}.",
+        "sum_major_1": "Их арканы хөзөр: энэ бол яг одоо таны амьдралын том сэдвүүдийн нэг.",
+        "sum_major_n": "Их арканы {n} хөзөр: илүү том хүчнүүд нөлөөлж байна.",
+        "sum_rev_1": "Нэг хөзөр урвуу буусан: юу хаагдсан, дотогшоо эргэснийг ажигла.",
+        "sum_rev_n": "{n} хөзөр урвуу буусан: юу хаагдсан, дотогшоо эргэснийг ажигла.",
+        "sum_cups": "Цом давамгайлж байна: сэтгэл хөдлөл, харилцаа.", "sum_wands": "Таяг давамгайлж байна: хүсэл тэмүүлэл, үйлдэл.",
+        "sum_swords": "Илд давамгайлж байна: бодол, үг, шийдвэр.", "sum_pentacles": "Зоос давамгайлж байна: ажил, мөнгө, бие махбод.",
+    },
+}
+
+# Spreads: id -> position keys, in the order the cards are drawn.
+SPREADS = {
+    "one": ["card"],
+    "ppf": ["past", "present", "future"],
+    "sop": ["situation", "obstacle", "advice"],
+    "cross": ["heart", "past", "future", "root", "crown"],
+}
+
+
 ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII",
          "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"]
 
@@ -323,6 +413,121 @@ def card_page(c, prev, nxt):
     return page(f'{c["name"]} · Tarot card meaning', body, "../", desc, current="cards")
 
 
+def mn_card_texts():
+    """Mongolian card texts by card id: data/i18n/mn.json cards, plus the swarm's part files if present."""
+    out = {}
+    for name in ("mn_cards_a.json", "mn_cards_b.json", "mn.json"):
+        f = ROOT / "data" / "i18n" / name
+        if not f.exists():
+            continue
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        cards = data.get("cards", data) if isinstance(data, dict) else {}
+        for cid, v in cards.items():
+            if isinstance(v, dict):
+                out.setdefault(cid, {}).update({k: x for k, x in v.items() if x})
+    return out
+
+
+def reading_page(deck):
+    """reading.html: choose a spread, shuffle, pick from a fan, flip, read."""
+    saved = {lang: dict(v) for lang, v in UI.items()}
+    for lang in UI:
+        UI[lang].update(READING_UI[lang])
+    try:
+        return _reading_page(deck)
+    finally:
+        for lang in UI:
+            UI[lang].clear()
+            UI[lang].update(saved[lang])
+
+
+def _reading_page(deck):
+    mn = mn_card_texts()
+
+    def texts(src):
+        m = src.get("meanings") or {}
+        t_ = {"name": src.get("name"), "kw": (src.get("keywords") or [])[:4],
+              "up": (m.get("upright") or [])[:3], "rev": (m.get("reversed") or [])[:3],
+              "ft": (src.get("fortune_telling") or [])[:1]}
+        return {k: v for k, v in t_.items() if v}
+
+    data = [{
+        "id": c["id"], "slug": c["slug"], "img": c["img"], "suit": c["suit"] if c["arcana"] == "minor" else "major",
+        "en": texts(c), "mn": texts(mn.get(c["id"], {})),
+    } for c in deck]
+
+    def mini(spread):
+        cells = "".join(f'<i class="p-{p}"></i>' for p in SPREADS[spread])
+        return f'<span class="rd-mini rd-mini-{spread}" aria-hidden="true">{cells}</span>'
+
+    tiles = "".join(f'''
+      <label class="rd-tile">
+        <input type="radio" name="spread" value="{k}"{" checked" if k == "ppf" else ""}>
+        <span class="rd-tile-box">{mini(k)}
+          <span class="rd-tile-name">{t("sp_" + k)}</span>
+          <span class="rd-tile-desc">{t("sp_" + k + "_d")}</span>
+          <span class="rd-tile-count">{len(SPREADS[k])} {t("rd_card_word" if len(SPREADS[k]) == 1 else "rd_cards_word")}</span>
+        </span>
+      </label>''' for k in SPREADS)
+    hero_art = "".join(
+        f'<div class="rd-hero-card" style="--i:{i}"><img src="cards/img/cp/{cid}.jpg" alt="" width="360" height="730"></div>'
+        for i, cid in enumerate(["m17", "m00", "m19"]))
+    body = f'''
+<section class="rd-hero" id="setup">
+  <div class="rd-glow" aria-hidden="true"></div>
+  <div class="rd-hero-text">
+    <p class="eyebrow">{t("rd_eyebrow")}</p>
+    <h1 class="display rd-h1">{t("rd_title")}</h1>
+    <p class="rd-lede">{t("rd_lede")}</p>
+    <form class="rd-form" data-rd-form novalidate>
+      <fieldset class="rd-spreads">
+        <legend class="rd-label">{t("rd_spread")}</legend>
+        <div class="rd-tiles">{tiles}</div>
+      </fieldset>
+      <label class="rd-label" for="rd-q">{t("rd_q_label")}</label>
+      <input class="rd-q" id="rd-q" name="q" type="text" maxlength="160" autocomplete="off"
+        placeholder="{esc(UI["en"]["rd_q_ph"])}" data-i18n-placeholder="rd_q_ph">
+      <div class="rd-actions">
+        <button class="btn solid rd-begin" type="submit">{t("rd_begin")}</button>
+        <button class="rd-last" type="button" data-rd-last hidden></button>
+      </div>
+    </form>
+  </div>
+  <div class="rd-hero-art" aria-hidden="true">{hero_art}</div>
+</section>
+
+<section class="rd-table" id="table" data-rd-table data-state="idle" aria-labelledby="rd-status">
+  <p class="rd-status" id="rd-status" aria-live="polite" data-rd-status></p>
+  <p class="rd-hint" data-rd-hint>{t("rd_pick_hint")}</p>
+  <div class="rd-slots" data-rd-slots></div>
+  <div class="rd-fan" data-rd-fan role="group" aria-label="Deck"></div>
+  <a class="rd-read" href="#result" data-rd-read>{t("rd_read")} <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="rd-result" id="result" data-rd-result hidden>
+  <div class="rd-result-head">
+    <p class="eyebrow">{t("rd_reading")} · <span data-rd-spread-name></span></p>
+    <p class="rd-asked" data-rd-asked hidden><span data-i18n="rd_asked">{UI["en"]["rd_asked"]}</span>: <q data-rd-q></q></p>
+    <p class="rd-summary" data-rd-summary></p>
+  </div>
+  <div class="rd-items" data-rd-items></div>
+  <div class="rd-result-actions">
+    <button class="btn solid" type="button" data-rd-new>{t("rd_new")}</button>
+    <button class="btn" type="button" data-rd-copy>{t("rd_copy")}</button>
+    <a class="btn rd-ghost" href="#setup" data-rd-change>{t("rd_change")}</a>
+  </div>
+  <p class="rd-note" aria-live="polite" data-rd-note></p>
+</section>
+<script type="application/json" id="rd-data">{json.dumps({"cards": data, "spreads": SPREADS}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
+'''
+    return page("Tarot reading · Ask the cards", body, "",
+                "A free tarot reading: choose a spread, shuffle, draw your cards and read what they say.",
+                current="reading", css=["reading.css"], js=["reading.js"])
+
+
 def build():
     deck = load()
     if DIST.exists():
@@ -337,6 +542,7 @@ def build():
         "window.CARD_NAMES_MN=" + json.dumps(names, ensure_ascii=False) + ";", encoding="utf-8")
     (DIST / "index.html").write_text(home(deck), encoding="utf-8")
     (DIST / "cards" / "index.html").write_text(library(deck), encoding="utf-8")
+    (DIST / "reading.html").write_text(reading_page(deck), encoding="utf-8")
     for i, c in enumerate(deck):
         (DIST / "cards" / f'{c["slug"]}.html').write_text(
             card_page(c, deck[i - 1], deck[(i + 1) % len(deck)]), encoding="utf-8")
