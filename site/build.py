@@ -160,99 +160,223 @@ def card_label(c):
     return f'{c["suit"].title()}'
 
 
+# Text used only by the home page. Merged into UI so t() and the language switcher see it.
+HOME_UI = {
+    "en": {
+        "h_eyebrow": "Night City Tarot · 78 cards",
+        "h_line1": "The cards", "h_line2": "already know.",
+        "h_sub": "A free tarot reading under neon. Hold a question, draw three cards, and let the Major Arcana of Night City answer.",
+        "cta_draw": "Draw your cards", "cta_browse": "Browse the deck",
+        "sc_eyebrow": "The Major Arcana",
+        "sc_title": "Twenty-two steps from the Fool to the World.",
+        "sc_hint": "Keep scrolling to turn the cards.",
+        "sc_open": "Open card",
+        "day_title": "Your card for today",
+        "day_note": "One card a day, the same for everyone. It changes at midnight.",
+        "how_eyebrow": "How it works", "how_title": "Three cards. Three minutes.",
+        "s1_t": "Ask", "s1_p": "Hold one honest question in mind. Keep it open: not “will I”, but “what should I know”.",
+        "s2_t": "Draw", "s2_p": "Pick three cards face down. They fall into the past, the present and the future.",
+        "s3_t": "Reflect", "s3_p": "Read each meaning, upright or reversed, and notice what it stirs in you.",
+        "lib_eyebrow": "The full deck", "lib_h": "All 78 cards",
+        "lib_p": "Every card with its upright and reversed meanings, keywords and questions to ask yourself.",
+        "lib_cta": "Browse all 78 cards", "suits4": "Suits",
+        "app_h": "Tarot in your pocket.",
+        "app_p": "Free, offline, no account. A daily reading on your phone or desktop, in English, Mongolian and Vietnamese.",
+        "app_free": "Free", "app_get": "Get it on GitHub",
+    },
+    "mn": {
+        "h_eyebrow": "Night City тарот · 78 хөзөр",
+        "h_line1": "Хөзөр", "h_line2": "аль хэдийн мэднэ.",
+        "h_sub": "Неон гэрэл дор үнэгүй тарот мэргэ. Асуултаа бодоод гурван хөзөр сугал, Night City-ийн их аркан хариулна.",
+        "cta_draw": "Хөзрөө сугал", "cta_browse": "Багцыг үзэх",
+        "sc_eyebrow": "Их аркан",
+        "sc_title": "Тэнэгээс Ертөнц хүртэлх хорин хоёр алхам.",
+        "sc_hint": "Хөзрийг эргүүлэхийн тулд гүйлгэсээр бай.",
+        "sc_open": "Хөзрийг нээх",
+        "day_title": "Өнөөдрийн таны хөзөр",
+        "day_note": "Өдөрт нэг хөзөр, хүн бүрт ижил. Шөнө дунд солигдоно.",
+        "how_eyebrow": "Хэрхэн ажилладаг вэ", "how_title": "Гурван хөзөр. Гурван минут.",
+        "s1_t": "Асуу", "s1_p": "Нэг үнэн асуултыг бодолдоо барь. Нээлттэй асуу: “болох уу” биш, “юуг мэдэх ёстой вэ” гэж.",
+        "s2_t": "Сугал", "s2_p": "Нүүрээрээ доош харсан гурван хөзөр сонго. Тэд өнгөрсөн, одоо, ирээдүйд буна.",
+        "s3_t": "Эргэцүүл", "s3_p": "Хөзөр бүрийн шулуун эсвэл урвуу утгыг уншаад, сэтгэлд чинь юу сэдрэхийг ажигла.",
+        "lib_eyebrow": "Бүтэн багц", "lib_h": "Бүх 78 хөзөр",
+        "lib_p": "Хөзөр бүрийн шулуун ба урвуу утга, түлхүүр үгс, өөрөөсөө асуух асуултууд.",
+        "lib_cta": "Бүх 78 хөзрийг үзэх", "suits4": "Зүсэм",
+        "app_h": "Халаасан дахь тарот.",
+        "app_p": "Үнэгүй, интернэтгүй, бүртгэлгүй. Утас эсвэл компьютер дээрээ өдөр бүр мэргэ, англи, монгол, вьетнам хэлээр.",
+        "app_free": "Үнэгүй", "app_get": "GitHub-аас авах",
+    },
+}
+for _lang in HOME_UI:
+    UI[_lang].update(HOME_UI[_lang])
+
+
 def home(deck):
     majors = [c for c in deck if c["arcana"] == "major"]
+    by_id = {c["id"]: c for c in deck}
+    cp_cards = [c for c in deck if c["has_cp"]]
+
+    def img(c, lazy=True, alt=None):
+        a = esc(c["name"]) if alt is None else alt
+        load_attr = ' loading="lazy"' if lazy else ""
+        return f'<img src="cards/img/{c["img"]}" alt="{a}" width="360" height="730"{load_attr} decoding="async">'
+
+    back = '<svg viewBox="0 0 200 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#card-back"/></svg>'
+
+    # Hero: a fan of five Night City cards, the middle one large.
+    hero_ids = ["m01", "m17", "m00", "m18", "m02"]
+    hero_cards = "".join(
+        f'<a class="hc hc-{i}" href="cards/{by_id[cid]["slug"]}.html" tabindex="-1" aria-hidden="true">'
+        f'<span class="hc-in">{img(by_id[cid], lazy=False, alt="")}</span></a>'
+        for i, cid in enumerate(hero_ids))
+
+    # Showcase: the 22 majors, each a card that flips out of a deck into a wheel.
+    sc_cards = "".join(
+        f'<a class="sc-card" href="cards/{c["slug"]}.html" data-i="{i}" aria-label="{esc(c["name"])}">'
+        f'<span class="sc-inner"><span class="sc-face sc-front">{img(c, alt="")}</span>'
+        f'<span class="sc-face sc-back">{back}</span></span>'
+        f'<span class="sc-label"><b>{ROMAN[int(c["number"])]}</b> <span data-card="{c["id"]}">{esc(c["name"])}</span></span></a>'
+        for i, c in enumerate(majors))
+    sc_caps = "".join(
+        f'<div class="sc-cap" data-cap="{i}" aria-hidden="true">'
+        f'<p class="sc-num">{ROMAN[int(c["number"])]}</p>'
+        f'<h3 class="sc-name" data-card="{c["id"]}">{esc(c["name"])}</h3>'
+        f'<p class="sc-arch">{esc(c.get("archetype", ""))}</p>'
+        f'<p class="sc-kw">{" · ".join(esc(k) for k in c["keywords"][:4])}</p>'
+        f'<a class="sc-link" href="cards/{c["slug"]}.html" tabindex="-1">{t("sc_open")} <span aria-hidden="true">→</span></a></div>'
+        for i, c in enumerate(majors))
+
+    # Browse: two rows of art that slide in opposite directions while scrolling.
+    row_a = majors[:11] + [c for c in cp_cards if c["arcana"] == "minor"][:8]
+    row_b = majors[11:] + [c for c in cp_cards if c["arcana"] == "minor"][8:]
+    def row(cards):
+        return "".join(f'<a href="cards/{c["slug"]}.html" tabindex="-1">{img(c)}</a>' for c in cards)
+
+    # Step visuals for "how it works".
+    steps = [
+        ("01", "s1", f'<div class="step-art one">{img(by_id["m02"], alt="")}</div>'),
+        ("02", "s2", '<div class="step-art two">' + "".join(f'<span class="mini-back b{i}">{back}</span>' for i in range(3)) + "</div>"),
+        ("03", "s3", f'<div class="step-art three">{img(by_id["m09"], alt="")}</div>'),
+    ]
+    steps_html = "".join(
+        f'<li class="step">{art_html}<p class="step-n">{n}</p><h3>{t(k + "_t")}</h3><p>{t(k + "_p")}</p></li>'
+        for n, k, art_html in steps)
+
+    platforms = "".join(
+        f'<li><span class="pf-name">{p}</span><span class="pf-free">{t("app_free")}</span></li>'
+        for p in ["Android", "Windows", "Linux", "macOS"])
+
     js_deck = [{
-        "id": c["id"], "slug": c["slug"], "name": c["name"], "mn": c["name_mn"],
-        "img": c["img"], "kw": c["keywords"][:4], "up": c["meanings"]["upright"][:2],
+        "id": c["id"], "slug": c["slug"], "name": c["name"], "mn": c["name_mn"], "img": c["img"],
+        "arcana": c["arcana"], "suit": c["suit"],
+        "roman": ROMAN[int(c["number"])] if c["arcana"] == "major" else "", "kw": c["keywords"][:4], "up": c["meanings"]["upright"][:3],
         "ft": c["fortune_telling"][:1],
     } for c in deck]
-    manifesto_words = []
-    for part in re.split(r"(\*[^*]+\*)", UI["en"]["manifesto"]):
-        red = part.startswith("*")
-        for w in part.strip("*").split():
-            manifesto_words.append(f'<span class="w{" red" if red else ""}">{esc(w)}</span>')
-    deck_cards = "".join(
-        f'<div class="card"><div class="card-inner"><div class="face back"><svg><use href="#card-back"/></svg></div></div></div>'
-        for _ in range(14))
-    strip = "".join(
-        f'<a href="cards/{c["slug"]}.html"><div class="num">{ROMAN[int(c["number"])]}</div>'
-        f'<img class="duo-img" src="cards/img/{c["img"]}" alt="{esc(c["name"])}" loading="lazy" width="350" height="600">'
-        f'<div class="name" data-card="{c["id"]}">{esc(c["name"])}</div></a>'
-        for c in majors)
+
     body = f'''
-<section class="scene hero" id="hero">
-  {art.hero_svg()}
-  <div class="hero-title">
-    <h1 class="display">TAROT</h1>
-    <p>{t("hero_sub")}</p>
-  </div>
-  <div class="scroll-cue">{t("scroll")}</div>
-</section>
-
-<section class="manifesto" id="manifesto">
-  <p data-manifesto>{" ".join(manifesto_words)}</p>
-</section>
-
-<section class="scene deck-scene" id="deck">
-  {art.hatch_bg()}
-  <div class="deck" data-deck>{deck_cards}</div>
-  <div class="deck-caption">
-    <p class="eyebrow">I · II · III</p>
-    <h2 class="display">{t("deck_title")}</h2>
-    <p>{t("deck_text")}</p>
-  </div>
-</section>
-
-<section class="draw" id="draw">
-  <p class="eyebrow reveal">{t("draw_eyebrow")}</p>
-  <h2 class="display reveal">{t("draw_title")}</h2>
-  <p class="lede reveal">{t("draw_lede")}</p>
-  <div class="fan" data-fan aria-label="Face-down cards"></div>
-  <p class="eyebrow" style="color:var(--muted)"><span data-count>0</span>/3 {t("picked")}</p>
-  <div class="spread">
-    <div class="slot"><div class="slot-label">{t("past")}</div><div class="slot-card" data-slot="0"></div><div class="slot-text" data-text="0"></div></div>
-    <div class="slot"><div class="slot-label">{t("present")}</div><div class="slot-card" data-slot="1"></div><div class="slot-text" data-text="1"></div></div>
-    <div class="slot"><div class="slot-label">{t("future")}</div><div class="slot-card" data-slot="2"></div><div class="slot-text" data-text="2"></div></div>
-  </div>
-  <div class="draw-actions"><button class="btn" type="button" data-shuffle>{t("shuffle")}</button></div>
-</section>
-
-<section class="daily" id="daily">
-  <div class="daily-card"><div class="tilt" data-tilt><a data-daily-link href="cards/index.html"><img data-daily-img src="cards/img/m00.jpg" alt="" width="350" height="600"></a></div></div>
-  <div>
-    <p class="eyebrow reveal">{t("daily_eyebrow")} · <span data-daily-date></span></p>
-    <h2 class="display reveal" data-daily-name>&nbsp;</h2>
-    <p class="fortune reveal" data-daily-fortune></p>
-    <a class="btn reveal" data-daily-link href="cards/index.html">{t("daily_cta")}</a>
-  </div>
-</section>
-
-<section class="strip-wrap" id="major">
-  <div class="strip-head">
-    <p class="eyebrow">{t("strip_eyebrow")}</p>
-    <h2 class="display">{t("strip_title")}</h2>
-  </div>
-  <div class="strip" data-strip>{strip}</div>
-</section>
-
-<section class="app" id="app">
-  <div>
-    <p class="eyebrow reveal">{t("app_eyebrow")}</p>
-    <h2 class="display reveal">{t("app_title")}</h2>
-    <p class="reveal">{t("app_text")}</p>
-    <div class="platforms reveal">
-      <span class="tag">Android</span><span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">macOS</span>
-      <span class="tag soon">iOS · {t("soon")}</span><span class="tag soon">Telegram · {t("soon")}</span>
+<section class="h-hero" id="top">
+  <div class="h-hero-bg" aria-hidden="true">{img(by_id["m17"], lazy=False, alt="")}</div>
+  <div class="h-hero-inner">
+    <div class="h-hero-copy">
+      <p class="eyebrow h-in">{t("h_eyebrow")}</p>
+      <h1 class="display h-title"><span class="h-in">{t("h_line1")}</span><em class="h-in">{t("h_line2")}</em></h1>
+      <p class="h-sub h-in">{t("h_sub")}</p>
+      <div class="h-actions h-in">
+        <a class="btn solid h-cta" href="reading.html">{t("cta_draw")} <span aria-hidden="true">→</span></a>
+        <a class="btn ghost-btn" href="cards/index.html">{t("cta_browse")}</a>
+      </div>
     </div>
-    <p class="reveal" style="margin-top:28px"><a class="btn" href="{REPO_URL}">{t("app_source")}</a></p>
+    <div class="h-fan" data-hero-fan>{hero_cards}</div>
   </div>
-  <div class="phone reveal"><img src="assets/app-screen.png" alt="The Tarot app" width="390" height="844" loading="lazy"></div>
+  <div class="h-scroll" aria-hidden="true"><span></span></div>
 </section>
-<script type="application/json" id="deck-data">{json.dumps(js_deck, ensure_ascii=False)}</script>
+
+<section class="sc" id="arcana" aria-labelledby="sc-title">
+  <div class="sc-pin">
+    <div class="sc-intro">
+      <p class="eyebrow">{t("sc_eyebrow")}</p>
+      <h2 class="display" id="sc-title">{t("sc_title")}</h2>
+      <p class="sc-hint">{t("sc_hint")}</p>
+    </div>
+    <div class="sc-caps">{sc_caps}</div>
+    <div class="sc-meter" aria-hidden="true"><span class="sc-count"><b data-sc-count>00</b> / 21</span><span class="sc-bar"><i data-sc-bar></i></span></div>
+    <div class="sc-stage" data-sc-stage>{sc_cards}</div>
+  </div>
+</section>
+
+<section class="day" id="today">
+  <div class="day-card">
+    <a class="day-flip" data-day-link href="cards/index.html">
+      <span class="day-glow" aria-hidden="true"><img data-day-glow src="cards/img/cp/m00.jpg" alt="" width="360" height="730"></span>
+      <span class="day-inner" data-day-inner>
+        <span class="day-face day-front"><img data-day-img src="cards/img/cp/m00.jpg" alt="" width="360" height="730"></span>
+        <span class="day-face day-back">{back}</span>
+      </span>
+    </a>
+  </div>
+  <div class="day-copy">
+    <p class="eyebrow"><span data-i18n="daily_eyebrow">{esc(UI["en"]["daily_eyebrow"])}</span> · <span data-day-date></span></p>
+    <h2 class="display day-name" data-day-name>The Fool</h2>
+    <p class="day-label" data-day-label></p>
+    <ul class="day-kw" data-day-kw></ul>
+    <blockquote class="day-quote" data-day-quote></blockquote>
+    <ul class="day-up" data-day-up></ul>
+    <div class="day-actions">
+      <a class="btn solid" data-day-link href="cards/index.html">{t("daily_cta")} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="day-note">{t("day_note")}</p>
+  </div>
+</section>
+
+<section class="how" id="draw">
+  <div class="how-head">
+    <p class="eyebrow">{t("how_eyebrow")}</p>
+    <h2 class="display">{t("how_title")}</h2>
+  </div>
+  <ol class="steps">{steps_html}</ol>
+  <div class="how-cta"><a class="btn solid h-cta" href="reading.html">{t("cta_draw")} <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="browse" id="browse">
+  <div class="browse-head">
+    <div>
+      <p class="eyebrow">{t("lib_eyebrow")}</p>
+      <h2 class="display">{t("lib_h")}</h2>
+    </div>
+    <div class="browse-side">
+      <p>{t("lib_p")}</p>
+      <dl class="stats">
+        <div><dt>22</dt><dd>{t("major")}</dd></div>
+        <div><dt>56</dt><dd>{t("minor")}</dd></div>
+        <div><dt>4</dt><dd>{t("suits4")}</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="rows" aria-hidden="true">
+    <div class="row" data-row="-1">{row(row_a)}</div>
+    <div class="row" data-row="1">{row(row_b)}</div>
+  </div>
+  <div class="browse-cta"><a class="btn solid" href="cards/index.html">{t("lib_cta")} <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="get" id="app">
+  <div class="get-phone"><div class="phone-frame"><img src="assets/app-screen.png" alt="The Tarot app showing a daily reading" width="390" height="844" loading="lazy"></div></div>
+  <div class="get-copy">
+    <p class="eyebrow">{t("app_eyebrow")}</p>
+    <h2 class="display">{t("app_h")}</h2>
+    <p class="get-p">{t("app_p")}</p>
+    <ul class="pf">{platforms}</ul>
+    <div class="get-actions">
+      <a class="btn solid" href="{REPO_URL}">{t("app_get")} <span aria-hidden="true">→</span></a>
+      <a class="get-src" href="{REPO_URL}">{t("app_source")} · {REPO_URL.replace("https://", "")}</a>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="home-deck">{json.dumps(js_deck, ensure_ascii=False)}</script>
 '''
-    return page("Tarot · Seventy-eight doors", body, "",
-                "Free tarot readings online: draw three cards, card of the day, and all 78 cards explained.")
+    return page("Tarot · Night City card readings", body, "",
+                "Free tarot readings with Cyberpunk 2077 Night City art: draw three cards, card of the day, and all 78 cards explained.",
+                css=["home.css"], js=["home.js"])
 
 
 def library(deck):
